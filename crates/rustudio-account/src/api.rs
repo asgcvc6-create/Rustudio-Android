@@ -345,6 +345,7 @@ pub fn agent() -> ureq::Agent {
             .max_idle_connections_per_host(crate::http::MAX_IDLE_CONNECTIONS_PER_HOST)
             .max_idle_connections(crate::http::MAX_IDLE_CONNECTIONS)
             .user_agent(concat!("rustudio/", env!("CARGO_PKG_VERSION")))
+            .middleware(crate::platform::rewrite)
             .build();
         crate::http::agent(config)
     });

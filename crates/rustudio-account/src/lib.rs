@@ -19,6 +19,7 @@ pub mod config;
 pub mod data;
 pub mod http;
 pub mod mock;
+pub mod platform;
 pub mod plugins;
 pub mod quick_login;
 pub mod session;

@@ -62,6 +62,7 @@ pub mod luau_intellisense;
 pub mod file_dialog;
 pub mod hypr;
 pub mod studio_settings;
+pub mod i18n;
 pub mod fidelity;
 pub mod engine_tables;
 pub mod icons;

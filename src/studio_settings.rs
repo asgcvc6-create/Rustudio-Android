@@ -183,6 +183,8 @@ fn rustudio_subpage_for_opt(o: &rustudio_core::rustudio_settings::Opt) -> usize 
         || o.cat == "Assets"
         || o.cat == "Data"
         || o.cat == "Projects"
+        || o.cat == "Language"
+        || o.cat == "Platform"
     {
         RUSTUDIO_GENERAL_PAGE
     } else {

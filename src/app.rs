@@ -584,6 +584,12 @@ impl RustudioApp {
         demo: bool,
     ) -> Self {
         crate::studio_hooks::install();
+        crate::i18n::init();
+        if let Some(p) = rustudio_account::platform::Platform::parse(
+            &rustudio_core::rustudio_settings::performance_value("platform"),
+        ) {
+            rustudio_account::platform::set(p);
+        }
         rustudio_engine::ti::install(egui_ctx);
         theme::init_from_settings();
         theme::apply_to_egui(egui_ctx);
@@ -5652,6 +5658,7 @@ impl eframe::App for RustudioApp {
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+        crate::i18n::sync();
         // (a lost GPU device or one out of memory: save and restart,
         // src/android/mod.rs gpu_watch — must run BEFORE gpu_health::check()
         // so Vulkan device loss triggers Android's clean save & recovery

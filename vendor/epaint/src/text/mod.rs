@@ -7,6 +7,7 @@ mod fonts;
 mod index;
 mod text_layout;
 mod text_layout_types;
+mod translate;
 
 pub use {
     fonts::{
@@ -17,6 +18,7 @@ pub use {
     index::{ByteIndex, ByteRange, ByteRangeExt, CharIndex, CharRange, CharRangeExt},
     text_layout::*,
     text_layout_types::*,
+    translate::{Translator, set_translation_enabled, set_translator, translation_enabled},
 };
 
 /// Suggested character to use to replace those in password text fields.

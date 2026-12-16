@@ -526,6 +526,7 @@ fn session_agent_with_timeout(timeout: Option<std::time::Duration>) -> ureq::Age
         .max_idle_connections_per_host(crate::http::MAX_IDLE_CONNECTIONS_PER_HOST)
         .max_idle_connections(crate::http::MAX_IDLE_CONNECTIONS)
         .user_agent(BROWSER_USER_AGENT)
+        .middleware(crate::platform::rewrite)
         .build();
     crate::http::agent(config)
 }
@@ -580,9 +581,11 @@ fn text_of(r: ureq::http::Response<ureq::Body>) -> Result<(u16, String)> {
 fn trusted_rotation_origin(uri: &ureq::http::Uri) -> bool {
     uri.scheme_str() == Some("https")
         && matches!(uri.port_u16(), None | Some(443))
-        && matches!(uri.host(), Some("users.roblox.com" | "auth.roblox.com"
+        && (matches!(uri.host(), Some("users.roblox.com" | "auth.roblox.com"
             | "avatar.roblox.com" | "develop.roblox.com" | "data.roblox.com"
             | "assetdelivery.roblox.com" | "apis.roblox.com" | "www.roblox.com"))
+            // The selected other platform (crate::platform), when there is one.
+            || uri.host().is_some_and(crate::platform::is_platform_host))
 }
 
 fn rotated_cookie(r: &ureq::http::Response<ureq::Body>) -> Option<Cookie> {

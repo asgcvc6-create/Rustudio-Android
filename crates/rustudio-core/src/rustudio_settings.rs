@@ -277,6 +277,26 @@ impl BuiltinToolChoices {
 
 pub const OPTS: &[Opt] = &[
     Opt {
+        key: "platform",
+        cat: "Platform",
+        label: "Online platform",
+        desc: "The site rustudio signs in to and publishes to (restart required). Rokori calls a look-alike service by its own address; its session cookie must be pasted in Account. Experimental.",
+        env: "RUSTUDIO_PLATFORM",
+        kind: OptKind::Choice(&[
+            ("roblox", "Roblox (default)"),
+            ("rokori", "Rokori (one host for all calls)"),
+            ("rokori-subdomains", "Rokori (separate subdomains)"),
+        ]),
+    },
+    Opt {
+        key: "language",
+        cat: "Language",
+        label: "Language / \u{627}\u{644}\u{644}\u{63A}\u{629}",
+        desc: "Interface language. Arabic translates the editor's menus, panels and dialogs (right-to-left text); API names, script source and Output stay in English.",
+        env: "RUSTUDIO_LANG",
+        kind: OptKind::Choice(&[("ar", "\u{627}\u{644}\u{639}\u{631}\u{628}\u{64A}\u{629} (Arabic)"), ("en", "English")]),
+    },
+    Opt {
         key: "graphics_api",
         cat: "Performance",
         label: "Graphics API",

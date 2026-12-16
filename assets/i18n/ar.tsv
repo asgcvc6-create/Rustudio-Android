@@ -1,0 +1,1076 @@
+# Arabic UI translation. Format: English<TAB>Arabic. '#' starts a comment.
+# Keys are the English text exactly as drawn (a trailing ':' '…' '...' or a leading '+ ' is handled in code).
+# Deliberately NOT translated: instance/class names (Workspace, Script, Model, Terrain, Folder, Part ...),
+# property names and enum values (Anchored, Size, Default, Auto ...), anything shown in monospace.
+# Add missing labels with: python3 tools/i18n_extract.py
+Explorer	المستكشف
+Properties	الخصائص
+Output	المخرجات
+Toolbox	صندوق الأدوات
+Output Settings	إعدادات المخرجات
+Asset Manager	مدير الأصول
+Animation Editor	محرر الرسوم المتحركة
+Terrain Editor	محرر التضاريس
+Command Bar	شريط الأوامر
+Task Scheduler	مجدول المهام
+Script Analysis	تحليل السكربتات
+Script Activity	نشاط السكربتات
+Scene Analysis	تحليل المشهد
+Performance Diagnostics	تشخيص الأداء
+Object Browser	مستعرض الكائنات
+Collision Groups	مجموعات التصادم
+Tag Editor	محرر الوسوم
+Style Editor	محرر الأنماط
+Graph Editor	محرر المنحنيات
+Clip Editor	محرر المقاطع
+Material Manager	مدير المواد
+Material Generator	مولّد المواد
+Localization Tools	أدوات الترجمة والتعريب
+Player Emulator	محاكي اللاعب
+Controller Emulator	محاكي وحدة التحكم
+Live Collaborators	المتعاونون المباشرون
+Call Stack	مكدس الاستدعاءات
+Breakpoints	نقاط التوقف
+Watch	المراقبة
+Viewport	منفذ العرض
+Activity History	سجل النشاط
+Find in Place	بحث داخل المكان
+Go to Line	الانتقال إلى سطر
+Run Luau Script	تشغيل سكربت Luau
+Run Script	تشغيل السكربت
+Insert Object	إدراج كائن
+Insert from File	إدراج من ملف
+Export as .obj	تصدير بصيغة .obj
+Export as glTF	تصدير بصيغة glTF
+Export Crash Report	تصدير تقرير العطل
+Open 3D File (FBX, OBJ, GLB, GLTF)	فتح ملف ثلاثي الأبعاد (FBX, OBJ, GLB, GLTF)
+Open Auto Save	فتح الحفظ التلقائي
+Open a profiler capture	فتح لقطة محلل الأداء
+Import 3D Model	استيراد نموذج ثلاثي الأبعاد
+Import Animation	استيراد رسوم متحركة
+Import Assets	استيراد أصول
+Import Audio	استيراد صوت
+Import Image / Decal	استيراد صورة / ملصق
+Import Script	استيراد سكربت
+Import XML Theme	استيراد سمة XML
+Export XML Theme Documentation	تصدير توثيق سمة XML
+Slowest scopes (self time)	أبطأ النطاقات (الزمن الذاتي)
+Where the main thread's time went	أين ذهب وقت الخيط الرئيسي
+Threads (drag to reorder)	الخيوط (اسحب لإعادة الترتيب)
+Brush Settings	إعدادات الفرشاة
+Biome Settings	إعدادات البيئة
+Heightmap Settings	إعدادات خريطة الارتفاع
+Sea Level Settings	إعدادات مستوى البحر
+Selection Settings	إعدادات التحديد
+Transform Settings	إعدادات التحويل
+Material Settings	إعدادات المادة
+Clear Settings	مسح الإعدادات
+Categories & colours	الفئات والألوان
+Shared with Me	تمت مشاركتها معي
+My Experiences	تجاربي
+Group Experiences	تجارب المجموعات
+INVENTORIES	المخزونات
+RECENT	الأخيرة
+Inventory	المخزون
+Creations	إبداعاتي
+Groups	المجموعات
+Places	الأماكن
+Assets	الأصول
+Events	الأحداث
+Drafts	المسودات
+Permissions	الأذونات
+Security	الأمان
+Analysis	التحليل
+Display	العرض
+Tabs	علامات التبويب
+Children	العناصر الفرعية
+Format	تنسيق
+Forward	إلى الأمام
+Fwd	أمام
+Lock	قفل
+Anchor	تثبيت
+Pivot	نقطة المحور
+Transform	تحويل
+Intersect	تقاطع
+Negate	طرح
+Separate	فصل
+Union	دمج
+Setup	الإعداد
+Command	أمر
+File	ملف
+Edit	تعديل
+View	عرض
+Home	الرئيسية
+Plugins	الإضافات
+Avatar	الأفاتار
+World	العالم
+GUI	واجهة المستخدم
+UI	الواجهة
+Character	الشخصية
+Panel	لوحة
+Settings	الإعدادات
+Studio Settings	إعدادات الاستوديو
+Studio Settings (Graphics API, Quality, UI Scale)	إعدادات الاستوديو (واجهة الرسوميات، الجودة، حجم الواجهة)
+Open Studio Settings (Graphics & Display)...	فتح إعدادات الاستوديو (الرسوميات والعرض)...
+Search	بحث
+Search Actions	البحث في الإجراءات
+Search class…	ابحث عن فئة…
+Search instances...	ابحث في الكائنات...
+Search settings...	ابحث في الإعدادات...
+Search experiences	ابحث عن تجارب
+Search the Creator Store	ابحث في متجر المبدعين
+Search Roblox assets...	ابحث في أصول Roblox...
+Search or paste Asset ID...	ابحث أو الصق معرّف الأصل...
+Search accessories or paste Asset ID…	ابحث عن إكسسوارات أو الصق معرّف الأصل…
+Search by Creator	البحث حسب المبدع
+Search (c:ClassName)	بحث (c:اسم الفئة)
+Search object	ابحث عن كائن
+Searching Roblox...	جارٍ البحث في Roblox...
+Filter...	تصفية...
+Filter scripts…	تصفية السكربتات…
+Filter tags…	تصفية الوسوم…
+Filter members…	تصفية الأعضاء…
+Filter by script path…	تصفية حسب مسار السكربت…
+Filter built-in plugins...	تصفية الإضافات المدمجة...
+Filters	عوامل التصفية
+Reset filters	إعادة ضبط عوامل التصفية
+Clear filter	مسح التصفية
+Clear search	مسح البحث
+Find	بحث
+Find Plugins	البحث عن إضافات
+Find & Replace (Ctrl+F / Ctrl+H)	بحث واستبدال (Ctrl+F / Ctrl+H)
+Find text across all scripts…	ابحث عن نص في كل السكربتات…
+Find a player by name or id	ابحث عن لاعب بالاسم أو المعرّف
+Replace	استبدال
+Replace All	استبدال الكل
+Replace with…	استبدال بـ…
+Replace current match	استبدال التطابق الحالي
+Replace all matches in this script	استبدال كل التطابقات في هذا السكربت
+Replace all matches across matching scripts	استبدال كل التطابقات في السكربتات المطابقة
+Replace matches on this line	استبدال التطابقات في هذا السطر
+Toggle Replace (Ctrl+H)	تبديل الاستبدال (Ctrl+H)
+Next Match (Enter)	التطابق التالي (Enter)
+Previous Match (Shift+Enter)	التطابق السابق (Shift+Enter)
+Match Case	مطابقة حالة الأحرف
+Match case	مطابقة حالة الأحرف
+Go	انتقال
+Go to Line:	الانتقال إلى سطر:
+Open	فتح
+Open Folder	فتح مجلد
+Open folder	فتح مجلد
+Open Local Copy	فتح نسخة محلية
+Open Place	فتح مكان
+Open Output	فتح المخرجات
+Open MicroProfiler	فتح MicroProfiler
+Open Script Activity	فتح نشاط السكربتات
+Open Script Buffers	فتح مخازن السكربتات
+Open a Template	فتح قالب
+Open a local copy	فتح نسخة محلية
+Open from Roblox	فتح من Roblox
+Open in Console	فتح في وحدة التحكم
+Open in Roblox	فتح في Roblox
+Open in Web	فتح في الويب
+Open on Creator Hub	فتح في مركز المبدعين
+Open on GitHub	فتح على GitHub
+Open on Roblox	فتح على Roblox
+Open on Roblox ↗	فتح على Roblox ↗
+Open panel	فتح اللوحة
+Open project	فتح مشروع
+Open project folder	فتح مجلد المشروع
+Open the page again	إعادة فتح الصفحة
+Open the project folder afterwards	فتح مجلد المشروع بعد ذلك
+Open the start place	فتح مكان البداية
+Open this version	فتح هذا الإصدار
+Open by place ID or URL:	فتح بمعرّف المكان أو الرابط:
+Open a place to save or publish to Roblox.	افتح مكاناً لحفظه أو نشره على Roblox.
+Opening…	جارٍ الفتح…
+Opening Rustudio…	جارٍ فتح Rustudio…
+New Place	مكان جديد
+New Place...	مكان جديد...
+New Folder...	مجلد جديد...
+New Subfolder...	مجلد فرعي جديد...
+New project…	مشروع جديد…
+New folder:	مجلد جديد:
+New Token	رمز جديد
+New collision group…	مجموعة تصادم جديدة…
+New CollectionService tag…	وسم CollectionService جديد…
+Save	حفظ
+Save As	حفظ باسم
+Save As…	حفظ باسم…
+Save / Export	حفظ / تصدير
+Save to Edit	حفظ إلى وضع التعديل
+Save to File As…	حفظ في ملف باسم…
+Save first	احفظ أولاً
+Save and reload project	حفظ المشروع وإعادة تحميله
+Save script edits back to Edit mode (Ctrl+S)	حفظ تعديلات السكربت في وضع التعديل (Ctrl+S)
+Saving...	جارٍ الحفظ...
+Publish	نشر
+Publish to Roblox…	النشر على Roblox…
+Publish to Roblox to Collaborate	انشر على Roblox للتعاون
+Publish as Plugin	نشر كإضافة
+Publish Selected Model to Roblox	نشر النموذج المحدد على Roblox
+Published (Active)	منشور (نشط)
+Published to Roblox	تم النشر على Roblox
+Published!	تم النشر!
+Not saved to Roblox	غير محفوظ على Roblox
+Undo	تراجع
+Undo (Ctrl+Z)	تراجع (Ctrl+Z)
+Redo	إعادة
+Redo (Ctrl+Y)	إعادة (Ctrl+Y)
+Undo Stack	سجل التراجع
+Undo/Redo is paused while Play is active.	التراجع والإعادة متوقفان أثناء التشغيل.
+Cut	قص
+Copy	نسخ
+Paste	لصق
+Delete	حذف
+Delete (Del)	حذف (Del)
+Duplicate (Ctrl+D)	تكرار (Ctrl+D)
+Select All	تحديد الكل
+Select all	تحديد الكل
+Select	تحديد
+Move	نقل
+Pan	تحريك
+Rename	إعادة تسمية
+Rename...	إعادة تسمية...
+Rename group	إعادة تسمية المجموعة
+Delete group	حذف المجموعة
+Delete Folder	حذف المجلد
+Copy All	نسخ الكل
+Copy All Visible Output	نسخ كل المخرجات الظاهرة
+Copy As	نسخ باسم
+Copy Asset ID	نسخ معرّف الأصل
+Copy ID	نسخ المعرّف
+Copy ID (rbxassetid://...)	نسخ المعرّف (rbxassetid://...)
+Copy Link	نسخ الرابط
+Copy Log	نسخ السجل
+Copy Numeric ID	نسخ المعرّف الرقمي
+Copy Path	نسخ المسار
+Copy Place ID	نسخ معرّف المكان
+Copy Report	نسخ التقرير
+Copy code	نسخ الشيفرة
+Copy path	نسخ المسار
+Copy place ID	نسخ معرّف المكان
+Copy start place ID	نسخ معرّف مكان البداية
+Copy universe ID	نسخ معرّف العالم
+Copy original path	نسخ المسار الأصلي
+Copy Diagnostic Log Path	نسخ مسار سجل التشخيص
+Copy full diagnostic log to clipboard	نسخ سجل التشخيص الكامل إلى الحافظة
+Copied!	تم النسخ!
+Code copied to clipboard — just paste it on Roblox!	تم نسخ الشيفرة — الصقها في Roblox فقط!
+Clear	مسح
+Clear All	مسح الكل
+Clear all	مسح الكل
+Clear Output	مسح المخرجات
+Clear On Play	مسح عند التشغيل
+Clear Bones	مسح العظام
+Clear Completed	مسح المكتمل
+Clear recorded data	مسح البيانات المسجلة
+Clear the log	مسح السجل
+Clear and record exactly this many frames, then freeze	مسح وتسجيل هذا العدد من الإطارات بالضبط ثم التجميد
+Play	تشغيل
+Run	تشغيل
+Run Now	تشغيل الآن
+Pause	إيقاف مؤقت
+Resume	استئناف
+Stop (Shift+F5)	إيقاف (Shift+F5)
+Restart Now	إعادة التشغيل الآن
+Server	الخادم
+Reload	إعادة تحميل
+Reload Plugin	إعادة تحميل الإضافة
+Refresh	تحديث
+Retry	إعادة المحاولة
+Retry Now	أعد المحاولة الآن
+Retry Download	إعادة التنزيل
+Retry Upload	إعادة الرفع
+Retry Team Create	إعادة محاولة الإنشاء الجماعي
+Retry loading groups	إعادة تحميل المجموعات
+Apply	تطبيق
+Apply Asset	تطبيق الأصل
+OK	موافق
+Cancel	إلغاء
+Close	إغلاق
+Close (Esc)	إغلاق (Esc)
+Close panel	إغلاق اللوحة
+Close anyway	إغلاق على أي حال
+Close Device Emulator	إغلاق محاكي الجهاز
+Dismiss	تجاهل
+Dismiss banner	تجاهل الشريط
+Dismiss network warning	تجاهل تحذير الشبكة
+Done	تم
+Back	رجوع
+‹ Back	‹ رجوع
+‹ Experiences	‹ التجارب
+Skip	تخطي
+Next	التالي
+Allow	سماح
+Deny	رفض
+Allow all this session	سماح للكل في هذه الجلسة
+Ask again	اسأل مجدداً
+Confirm?	تأكيد؟
+Continue Anyway	المتابعة على أي حال
+Continue in Background	المتابعة في الخلفية
+Continue Offline (Limited Mode)	المتابعة دون اتصال (وضع محدود)
+Discard	تجاهل التغييرات
+Discard unsaved changes?	تجاهل التغييرات غير المحفوظة؟
+Overwrite	استبدال الملف
+Restore	استعادة
+Restore Defaults	استعادة الافتراضي
+Reset	إعادة ضبط
+Reset All	إعادة ضبط الكل
+Reset All Settings	إعادة ضبط كل الإعدادات
+Reset Settings	إعادة ضبط الإعدادات
+Reset Joint	إعادة ضبط المفصل
+Reset Offset	إعادة ضبط الإزاحة
+Reset axis to 0	إعادة ضبط المحور إلى 0
+Reset every Studio setting to its default?	إعادة ضبط كل إعدادات الاستوديو إلى الافتراضي؟
+Revert	تراجع عن التغييرات
+Remove	إزالة
+Remove breakpoint	إزالة نقطة التوقف
+Remove watch	إزالة المراقبة
+Remove from Folder	إزالة من المجلد
+Remove from Recent	إزالة من الأخيرة
+Remove from Recent (the cached copy stays)	إزالة من الأخيرة (تبقى النسخة المخزنة)
+Remove from this computer	إزالة من هذا الجهاز
+Add Collaborator	إضافة متعاون
+Add Experience Event	إضافة حدث للتجربة
+Add Group	إضافة مجموعة
+Add Tag	إضافة وسم
+Add account	إضافة حساب
+Add rule	إضافة قاعدة
+Add to Folder	إضافة إلى مجلد
+Add to Watch	إضافة إلى المراقبة
++ Add WrapLayer (Layered Clothing)	+ إضافة WrapLayer (الملابس متعددة الطبقات)
++ Client	+ عميل
++ Clip	+ مقطع
++ Folder	+ مجلد
++ Key Cam	+ إطار مفتاحي للكاميرا
++ Key Props	+ إطار مفتاحي للخصائص
++ Key VFX	+ إطار مفتاحي للمؤثرات
++ Query	+ استعلام
++ R15 Dummy	+ دمية R15
++ Rule	+ قاعدة
++ StyleSheet	+ ورقة أنماط
++ Watch	+ مراقبة
+Create	إنشاء
+Create / Edit Event	إنشاء / تعديل حدث
+Create in	إنشاء في
+Creating...	جارٍ الإنشاء...
+Import	استيراد
+Import Plugin	استيراد إضافة
+Import Plugin…	استيراد إضافة…
+Import Script…	استيراد سكربت…
+Import Image…	استيراد صورة…
+Import Audio…	استيراد صوت…
+Import Animation…	استيراد رسوم متحركة…
+Import 3D… (Ctrl+M)	استيراد ثلاثي الأبعاد… (Ctrl+M)
+Import Roblox Model…	استيراد نموذج Roblox…
+Import Assets...	استيراد أصول...
+Import from Studio…	استيراد من الاستوديو…
+Import Plugins from Studio	استيراد الإضافات من الاستوديو
+Import 3D Settings	إعدادات استيراد ثلاثي الأبعاد
+Import PBR Materials (SurfaceAppearance)	استيراد مواد PBR (SurfaceAppearance)
+Import XML Theme File	استيراد ملف سمة XML
+Import ID:	معرّف الاستيراد:
+Import Shakify	استيراد Shakify
+Export	تصدير
+Export XML Documentation	تصدير توثيق XML
+Export Crash Report (.txt)	تصدير تقرير العطل (.txt)
+Export the capture	تصدير اللقطة
+Insert	إدراج
+Insert Into Selection	إدراج في التحديد
+Insert Local	إدراج محلي
+Insert as	إدراج كـ
+Insert into Workspace	إدراج في مساحة العمل
+Insert into:	إدراج في:
+Insert 4-space indent	إدراج مسافة بادئة من 4 فراغات
+✔ Inserted locally	✔ تم الإدراج محلياً
+Install	تثبيت
+Installed	مثبّتة
+Install by asset id	التثبيت بمعرّف الأصل
+Uninstall	إلغاء التثبيت
+Update all	تحديث الكل
+Reinstall / Repair	إعادة التثبيت / الإصلاح
+Reinstall Plugin	إعادة تثبيت الإضافة
+Repair	إصلاح
+Download Official	تنزيل الرسمية
+Download again	تنزيل مجدداً
+Downloading Official Roblox Plugins	جارٍ تنزيل إضافات Roblox الرسمية
+Fetching official Roblox Studio plugins...	جارٍ جلب إضافات Roblox Studio الرسمية...
+Browse…	استعراض…
+Browse File (.rbxm / .rbxmx / .lua / .luau)	استعراض ملف (.rbxm / .rbxmx / .lua / .luau)
+Browse .lua / .luau…	استعراض .lua / .luau…
+Choose File...	اختيار ملف...
+Choose an asset to import	اختر أصلاً لاستيراده
+Load File	تحميل الملف
+Load More	تحميل المزيد
+Load All Anyway	تحميل الكل على أي حال
+Loading…	جارٍ التحميل…
+Loading more…	جارٍ تحميل المزيد…
+Loading groups…	جارٍ تحميل المجموعات…
+Loading places…	جارٍ تحميل الأماكن…
+Loading settings...	جارٍ تحميل الإعدادات...
+Loading more assets...	جارٍ تحميل المزيد من الأصول...
+Upload & Apply	رفع وتطبيق
+Upload Again	رفع مجدداً
+Uploading...	جارٍ الرفع...
+Uploading…	جارٍ الرفع…
+Sign In	تسجيل الدخول
+Sign in	تسجيل الدخول
+Sign in…	تسجيل الدخول…
+Sign In with Browser	تسجيل الدخول عبر المتصفح
+Sign in with your browser	سجّل الدخول عبر متصفحك
+Not signed in	لم يتم تسجيل الدخول
+Roblox account	حساب Roblox
+Roblox account…	حساب Roblox…
+Sign in to Roblox first to upload assets.	سجّل الدخول إلى Roblox أولاً لرفع الأصول.
+Sign in to choose a destination on Roblox.	سجّل الدخول لاختيار وجهة على Roblox.
+Sign in to open your places	سجّل الدخول لفتح أماكنك
+Sign in to upload to Roblox.	سجّل الدخول للرفع إلى Roblox.
+Sign in to use the Toolbox	سجّل الدخول لاستخدام صندوق الأدوات
+Sign in to view groups	سجّل الدخول لعرض المجموعات
+From a browser signed in to roblox.com	من متصفح مسجَّل الدخول في roblox.com
+Team Create	الإنشاء الجماعي
+Team Create Drafts	مسودات الإنشاء الجماعي
+Collaborate — Team Create	التعاون — الإنشاء الجماعي
+Collaborators	المتعاونون
+No collaborators added yet.	لم تتم إضافة متعاونين بعد.
+Join Live Session	الانضمام إلى جلسة مباشرة
+Live Session Peers	المشاركون في الجلسة المباشرة
+• Live Session	• جلسة مباشرة
+Invite	دعوة
+Friend	صديق
+Experience Settings	إعدادات التجربة
+Experience Events	أحداث التجربة
+Experience Places	أماكن التجربة
+Place Info	معلومات المكان
+Place name	اسم المكان
+Place description	وصف المكان
+Description	الوصف
+Description (optional)	الوصف (اختياري)
+Description:	الوصف:
+Optional description	وصف اختياري
+Subplace name	اسم المكان الفرعي
+Create a new subplace in this experience	إنشاء مكان فرعي جديد في هذه التجربة
+Basic Info	المعلومات الأساسية
+Monetization	تحقيق الدخل
+Playability	إمكانية اللعب
+Playability & Access	إمكانية اللعب والوصول
+Playable Devices	الأجهزة المدعومة
+Localization	الترجمة والتعريب
+Avatar Settings	إعدادات الأفاتار
+Avatar Type	نوع الأفاتار
+Avatar Setup & Rig Inspector	إعداد الأفاتار ومفتش الهيكل
+Allow Copying	السماح بالنسخ
+Allow Copying (Uncopylocked)	السماح بالنسخ (غير مقفل للنسخ)
+Allow Private Servers	السماح بالخوادم الخاصة
+Allow Third Party Sales	السماح بمبيعات الأطراف الثالثة
+Allow Third Party Teleports	السماح بالانتقال عبر أطراف ثالثة
+Allow HTTP Requests (HttpService.HttpEnabled)	السماح بطلبات HTTP (HttpService.HttpEnabled)
+Paid Access (Require Robux to play)	وصول مدفوع (يتطلب Robux للعب)
+Paid Access Price (Robux)	سعر الوصول المدفوع (Robux)
+Private Server Price (Robux)	سعر الخادم الخاص (Robux)
+Max Players (1–700):	أقصى عدد للاعبين (1–700):
+Enable Studio Access to API Services	تفعيل وصول الاستوديو إلى خدمات API
+HTTP Requests	طلبات HTTP
+Enable LoadString (ServerScriptService.LoadStringEnabled)	تفعيل LoadString (ServerScriptService.LoadStringEnabled)
+Click Save to push Permissions changes to Roblox.	انقر «حفظ» لإرسال تغييرات الأذونات إلى Roblox.
+Edit Place	تعديل المكان
+Edit Place...	تعديل المكان...
+Edit permissions	تعديل الأذونات
+Permissions…	الأذونات…
+No Permissions Requested	لم تُطلب أذونات
+Plugin Permission	إذن الإضافة
+Plugin Management	إدارة الإضافات
+Manage Plugins…	إدارة الإضافات…
+Failed Plugins	إضافات فشلت
+You don't have any plugins installed.	ليست لديك أي إضافات مثبّتة.
+You can change this later in Plugins > Manage Plugins.	يمكنك تغيير هذا لاحقاً من الإضافات > إدارة الإضافات.
+Plugin loading is turned off for this run.	تحميل الإضافات متوقف في هذه الجلسة.
+Plugin Mode	وضع الإضافة
+Built-in Procedural Plugins	الإضافات الإجرائية المدمجة
+No matching built-in plugins.	لا توجد إضافات مدمجة مطابقة.
+Show in Plugins Folder	إظهار في مجلد الإضافات
+This plugin was moderated.	تمت إزالة هذه الإضافة بقرار إشرافي.
+Paid plugins are bought on the Creator Store website	تُشترى الإضافات المدفوعة من موقع متجر المبدعين
+Creator Store	متجر المبدعين
+Creator	المبدع
+Creator:	المبدع:
+Creators	المبدعون
+All Creators	كل المبدعين
+Include unverified creators	تضمين المبدعين غير الموثّقين
+Limit to Free Only	المجاني فقط
+Buy…	شراء…
+Categories	الفئات
+Category	الفئة
+Classes	الفئات البرمجية
+Enums	التعدادات
+Recent	الأخيرة
+Recent projects	المشاريع الأخيرة
+Suggested	مقترحة
+Presets	إعدادات مسبقة
+Presets:	إعدادات مسبقة:
+Themes	السمات
+BUILT-IN THEMES	السمات المدمجة
+IMPORTED	المستوردة
+No custom XML themes imported yet.	لم تُستورد سمات XML مخصصة بعد.
+Delete imported theme	حذف السمة المستوردة
+ICON STYLE	نمط الأيقونات
+Status	الحالة
+Ready	جاهز
+Failed	فشل
+Error	خطأ
+Warn	تحذير
+Info	معلومات
+Done!	تم!
+Modified	معدّل
+Deprecated	متقادم
+Inherited	موروث
+Creatable	قابل للإنشاء
+Hierarchy	التسلسل الهرمي
+Hierarchy:	التسلسل الهرمي:
+Details	التفاصيل
+View Details	عرض التفاصيل
+View details	عرض التفاصيل
+View in Browser	عرض في المتصفح
+View on GitHub	عرض على GitHub
+Preview	معاينة
+PREVIEW	معاينة
+Result	النتيجة
+Scope:	النطاق:
+Scale:	المقياس:
+Target:	الهدف:
+Target Rig:	الهيكل المستهدف:
+Destination:	الوجهة:
+Folder name:	اسم المجلد:
+Folder:	المجلد:
+Asset Name:	اسم الأصل:
+Version number:	رقم الإصدار:
+Length:	الطول:
+Length (seconds)	الطول (بالثواني)
+Order:	الترتيب:
+Slot:	الخانة:
+Selector:	المحدّد:
+Position (studs)	الموضع (ستود)
+Position offset:	إزاحة الموضع:
+Rotation (deg)	الدوران (درجة)
+Active Group:	المجموعة النشطة:
+Active Rig:	الهيكل النشط:
+Active Rig	الهيكل النشط
+Current:	الحالي:
+Name:	الاسم:
+Name suffix	لاحقة الاسم
+Attribute name	اسم السمة
+Project name	اسم المشروع
+Short teaser	نبذة قصيرة
+Subtitle	العنوان الفرعي
+Title	العنوان
+Rating	التقييم
+Relevance	الصلة
+Sort By	ترتيب حسب
+Source Language	لغة المصدر
+Version	الإصدار
+Versions…	الإصدارات…
+Release Notes	ملاحظات الإصدار
+Read more	اقرأ المزيد
+About rustudio	حول rustudio
+A native editor for Roblox places. Not made by Roblox.	محرر أصيل لأماكن Roblox. ليس من صنع Roblox.
+Checking for updates…	جارٍ التحقق من التحديثات…
+Update ready to install	التحديث جاهز للتثبيت
+Could not install update	تعذّر تثبيت التحديث
+Confirm the Android installer prompt to finish updating.	أكّد رسالة مثبّت Android لإكمال التحديث.
+Install the latest Rustudio release now before opening.	ثبّت أحدث إصدار من Rustudio الآن قبل الفتح.
+This copy was built from source. Update it with:	بُنيت هذه النسخة من المصدر. حدّثها بالأمر:
+There's no download for this platform yet.	لا يوجد تنزيل لهذه المنصة بعد.
+Beta Features	ميزات تجريبية
+Auto Update	التحديث التلقائي
+Automatic	تلقائي
+Manual	يدوي
+Stop the game to edit terrain.	أوقف اللعبة لتعديل التضاريس.
+(History disabled)	(السجل معطّل)
+(None)	(لا شيء)
+100-Char Connect Code	رمز اتصال من 100 حرف
+3D Viewport Gizmo Target	هدف أداة المنفذ ثلاثي الأبعاد
+3D Render Scale, Anti-Aliasing, Quality Presets & Performance Overlay:	مقياس العرض ثلاثي الأبعاد، تنعيم الحواف، إعدادات الجودة المسبقة وطبقة الأداء:
+A *.project.json folder (files are the truth)	مجلد *.project.json (الملفات هي المرجع)
+A newer built-in Camera Shakify version is available — click to upgrade and reload.	يتوفر إصدار أحدث مدمج من Camera Shakify — انقر للترقية وإعادة التحميل.
+Accessories	الإكسسوارات
+Accessory Fitter	ضبط الإكسسوارات
+Add Roblox's Animate and Health scripts, with the outfit's animation packs (R15)	إضافة سكربتات Animate وHealth من Roblox مع حزم حركات الزي (R15)
+Add a place file (.rbxl / .rbxlx) as a template, or drop one on the page	أضف ملف مكان (.rbxl / .rbxlx) كقالب، أو أسقطه على الصفحة
+Add real Roblox Bone physics chains to accessories, hair, capes, or tails — no Blender needed.	أضف سلاسل فيزياء Bone حقيقية من Roblox إلى الإكسسوارات والشعر والعباءات والأذيال — دون الحاجة إلى Blender.
+Album	ألبوم
+Align	محاذاة
+Align Axes	محاذاة المحاور
+All Files Access	الوصول إلى كل الملفات
+All calls are currently allowed until Rustudio closes.	جميع الاستدعاءات مسموحة حالياً حتى يُغلق Rustudio.
+All checks complete — ready for offline & online use	اكتملت كل الفحوصات — جاهز للاستخدام دون اتصال ومعه
+All files	كل الملفات
+Allow Third Party Sales (Workspace.AllowThirdPartySales)	السماح بمبيعات الأطراف الثالثة (Workspace.AllowThirdPartySales)
+Allow this MCP call?	السماح باستدعاء MCP هذا؟
+Analyzing scripts in background…	جارٍ تحليل السكربتات في الخلفية…
+Analyzing scripts…	جارٍ تحليل السكربتات…
+Anchor the HumanoidRootPart so the rig stays put (Studio's rigs)	تثبيت HumanoidRootPart ليبقى الهيكل في مكانه (هياكل الاستوديو)
+Android scoped storage active — grant access or use System Picker.	التخزين المحدود في Android مفعّل — امنح الوصول أو استخدم منتقي النظام.
+Animate script	سكربت Animate
+Animator · Floating	المحرّك · عائم
+Applies to the live Team Create place: every collaborator gets it	يُطبَّق على مكان الإنشاء الجماعي المباشر: يصل إلى كل المتعاونين
+Approval Mode	وضع الموافقة
+Arguments	المعاملات
+Artist	الفنان
+Asset Configuration	تهيئة الأصل
+Asset Details	تفاصيل الأصل
+Asset ID	معرّف الأصل
+Asset ID or URI (numbers auto-format to rbxassetid://...):	معرّف الأصل أو URI (تُحوَّل الأرقام تلقائياً إلى rbxassetid://...):
+Asset Manager — Bulk Import	مدير الأصول — استيراد مجمّع
+Asset Type	نوع الأصل
+Assets from unverified sources add more risk of violative behavior	الأصول من مصادر غير موثّقة تزيد من خطر السلوك المخالف
+Attach & Weld to Rig	إرفاق ولحام بالهيكل
+Attach Part to Limb / Part	إرفاق قطعة بطرف / قطعة
+Attach SmartBoneRuntime Client Script (works in Playtest & Roblox)	إرفاق سكربت العميل SmartBoneRuntime (يعمل في الاختبار وفي Roblox)
+Attach to Limb / Part	إرفاق بطرف / قطعة
+Attach to this place with File Sync	ربط هذا المكان بمزامنة الملفات
+Attachment Offset & Handle Scale	إزاحة المرفق ومقياس المقبض
+Auto-Recovery Available	الاسترداد التلقائي متاح
+Automatic Text Capture (LocalizationService.IsTextScraperRunning)	التقاط النصوص تلقائياً (LocalizationService.IsTextScraperRunning)
+Avatar Type Sync Warning	تحذير مزامنة نوع الأفاتار
+Back up local plugins to Download/Rustudio/Plugins/	نسخ الإضافات المحلية احتياطياً إلى Download/Rustudio/Plugins/
+Backup	نسخ احتياطي
+Bearer Token	رمز الحامل (Bearer)
+Becomes	يصبح
+Body	الجسم
+Bones / Chain	العظام / السلسلة
+Browse the Creator Store, your inventory and your creations after you sign in to Roblox.	تصفّح متجر المبدعين ومخزونك وإبداعاتك بعد تسجيل الدخول إلى Roblox.
+Built-in Animation Editor (official Roblox plugin not downloaded — get online to download).	محرر الرسوم المتحركة المدمج (لم تُنزَّل إضافة Roblox الرسمية — اتصل بالإنترنت للتنزيل).
+Bulk import images, audio, models, or meshes	استيراد مجمّع للصور والصوتيات والنماذج والشبكات
+By allowing HTTP requests, 3rd party developers are able to gather information on your machine. These might be harmless (such as crash logs) or malicious (such as gathering information on your game's scripts). Disabling HTTP requests might result in a non-working plugin.	بالسماح بطلبات HTTP يستطيع مطورو الأطراف الثالثة جمع معلومات عن جهازك. قد تكون غير ضارة (مثل سجلات الأعطال) أو خبيثة (مثل جمع معلومات عن سكربتات لعبتك). تعطيل طلبات HTTP قد يجعل بعض الإضافات لا تعمل.
+CPU Work Time	زمن عمل المعالج
+Cam	كاميرا
+Camera Max Zoom Distance	أقصى مسافة تقريب للكاميرا
+Camera Min Zoom Distance	أدنى مسافة تقريب للكاميرا
+Camera Track	مسار الكاميرا
+Cancel this stalled or failed attempt and try opening again	إلغاء هذه المحاولة المتعثرة أو الفاشلة ثم إعادة الفتح
+Capture current viewport Camera position, rotation & FOV at playhead	التقاط موضع الكاميرا الحالي ودورانها وزاوية الرؤية عند مؤشر التشغيل
+Capture, units, open, export, customize	الالتقاط، الوحدات، الفتح، التصدير، التخصيص
+Catalog	الكتالوج
+Center in Parent	توسيط في العنصر الأب
+Chain Axis	محور السلسلة
+Characters	الشخصيات
+Check	فحص
+Check again	فحص مجدداً
+Check for differences	البحث عن اختلافات
+Checking Roblox Studio assets…	جارٍ فحص أصول Roblox Studio…
+Checking with Roblox…	جارٍ التحقق مع Roblox…
+Choose which tool calls pause for your confirmation in the editor.	اختر استدعاءات الأدوات التي تتوقف لتأكيدك في المحرر.
+Click to Reload	انقر لإعادة التحميل
+Click to open the script at this line	انقر لفتح السكربت عند هذا السطر
+Client Quick-Setup	إعداد العميل السريع
+Clips	المقاطع
+Clone part (keep original in Workspace)	استنساخ القطعة (مع إبقاء الأصل في مساحة العمل)
+Close this dialog for now; click the Team Create status badge to reopen	أغلق هذا الحوار الآن؛ انقر شارة حالة الإنشاء الجماعي لإعادة فتحه
+Clothing & accessories	الملابس والإكسسوارات
+Collapse Duplicates	طيّ المكررات
+Collapse Toolbar into Floating Viewport Palette	طيّ شريط الأدوات إلى لوحة عائمة في المنفذ
+Collision Radius	نصف قطر التصادم
+Collisions	التصادمات
+Columns	الأعمدة
+Commit	اعتماد
+Compare every file with the place again	مقارنة كل ملف بالمكان مجدداً
+Compare every file with the place; differences wait here	مقارنة كل ملف بالمكان؛ تنتظر الاختلافات هنا
+Compare server and draft	مقارنة الخادم بالمسودة
+Config Files	ملفات التهيئة
+Configure / View in Browser	تهيئة / عرض في المتصفح
+Configure quality presets (Automatic, Low, Medium, High, Custom), 3D render resolution scale, shadows, AA, and virtual joystick in File > Studio Settings > rustudio.	اضبط إعدادات الجودة المسبقة (تلقائي، منخفض، متوسط، عالٍ، مخصص) ودقة العرض ثلاثي الأبعاد والظلال وتنعيم الحواف وعصا التحكم الافتراضية من ملف > إعدادات الاستوديو > rustudio.
+Constraint: select one or more parts first	القيد: حدد قطعة أو أكثر أولاً
+Contains	يحتوي
+Controls studioAccessToApisAllowed and permissions (IsThirdPartyPurchaseAllowed / IsThirdPartyTeleportAllowed) on Roblox.	يتحكم في studioAccessToApisAllowed وفي الأذونات (IsThirdPartyPurchaseAllowed / IsThirdPartyTeleportAllowed) على Roblox.
+Copies the local and installed plugins (and their settings) of a Roblox Studio install into rustudio. Studio's files are only read.	ينسخ الإضافات المحلية والمثبّتة (وإعداداتها) من تثبيت Roblox Studio إلى rustudio. ملفات الاستوديو تُقرأ فقط.
+Could not download official Roblox Studio plugins (you appear to be offline).	تعذّر تنزيل إضافات Roblox Studio الرسمية (يبدو أنك غير متصل).
+Could not load assets	تعذّر تحميل الأصول
+Couldn’t load groups. Use Refresh to retry.	تعذّر تحميل المجموعات. استخدم «تحديث» لإعادة المحاولة.
+Create Connector & Paste Permanent URL	إنشاء موصّل ولصق الرابط الدائم
+Create, edit, and schedule in-experience events (stored in ReplicatedStorage.ExperienceEvents so scripts can read them live).	أنشئ أحداث التجربة وعدّلها وجدولها (تُخزَّن في ReplicatedStorage.ExperienceEvents لتقرأها السكربتات مباشرة).
+Custom tabs: not in rustudio yet	علامات التبويب المخصصة: غير متوفرة في rustudio بعد
+Customize	تخصيص
+Cycle Scale (Fit / 50% / 75% / 100%)	تبديل المقياس (ملاءمة / 50% / 75% / 100%)
+Damping	التخميد
+DataModel Instances	كائنات DataModel
+Delete camera keyframe	حذف الإطار المفتاحي للكاميرا
+Deleted instances	الكائنات المحذوفة
+Deletes still ask first (Safety › Ask Before Deletes).	ما زال الحذف يطلب التأكيد أولاً (الأمان › السؤال قبل الحذف).
+Design Sheets & Rules	أوراق التصميم والقواعد
+Detach	فصل
+Detach and forget	فصل ونسيان
+Detach, and don't attach this project again when the place opens	فصل، وعدم ربط هذا المشروع مجدداً عند فتح المكان
+Developer Products & Passes are managed via Roblox Creator Hub or Open Cloud.	تُدار منتجات المطورين والتصاريح عبر مركز المبدعين في Roblox أو Open Cloud.
+Did you mean	هل تقصد
+Dismiss banner (Project Recovery remains available via Save to Roblox or Experience Settings)	تجاهل الشريط (يبقى استرداد المشروع متاحاً عبر الحفظ على Roblox أو إعدادات التجربة)
+Dismiss this warning and allow saving despite the listed sync issues	تجاهل هذا التحذير والسماح بالحفظ رغم مشكلات المزامنة المذكورة
+Dock Back	إعادة التثبيت
+Dock back into main layout	إعادة التثبيت في التخطيط الرئيسي
+Download and open a local copy without waiting for Team Create	تنزيل نسخة محلية وفتحها دون انتظار الإنشاء الجماعي
+Download the latest version (the cached copy when Roblox can't be reached)	تنزيل أحدث إصدار (النسخة المخزنة عند تعذّر الوصول إلى Roblox)
+Download this version and publish it as a new live version	تنزيل هذا الإصدار ونشره كإصدار مباشر جديد
+Drag to turn, scroll to zoom	اسحب للدوران، مرّر للتقريب
+Dragger settings: movement mode, collisions, joins and snapping	إعدادات السحب: وضع الحركة، التصادمات، الوصلات والالتصاق
+Drop a .rbxl or .rbxlx file to add it as a template	أسقط ملف .rbxl أو .rbxlx لإضافته كقالب
+Drop onto the bounding box of the part under the mouse instead of its shape	الإسقاط على صندوق إحاطة القطعة تحت المؤشر بدلاً من شكلها
+Dropped parts are welded to the parts they touch	تُلحم القطع المُسقطة بالقطع التي تلامسها
+Editor UI Size	حجم واجهة المحرر
+Editor Virtual Joystick & Touch Look	عصا التحكم الافتراضية والنظر باللمس في المحرر
+Enable Developer Mode	تفعيل وضع المطور
+Enable Left-Side Editor Virtual Joystick	تفعيل عصا التحكم الافتراضية في الجهة اليسرى
+Enable MCP	تفعيل MCP
+Enable at least one axis (X, Y, or Z).	فعّل محوراً واحداً على الأقل (X أو Y أو Z).
+End (UTC)	النهاية (UTC)
+Enter ID	أدخل المعرّف
+Enter Luau command (Ctrl+Enter to run)…	أدخل أمر Luau (Ctrl+Enter للتنفيذ)…
+Enter this code on Roblox	أدخل هذا الرمز في Roblox
+Entered by	أدخله
+Except	باستثناء
+Expand / Restore Size	تكبير / استعادة الحجم
+Expand Toolbar	توسيع شريط الأدوات
+FPS (empty: Unlimited)	الإطارات في الثانية (فارغ: بلا حد)
+Files	الملفات
+Files and folders you open show up here.	تظهر هنا الملفات والمجلدات التي تفتحها.
+Fill Parent	ملء العنصر الأب
+Finds any open Rustudio window automatically (recommended on desktop).	يعثر على أي نافذة Rustudio مفتوحة تلقائياً (موصى به على سطح المكتب).
+First-Time Asset Setup Needed	مطلوب إعداد الأصول لأول مرة
+Flame graph, exact (.folded)	مخطط اللهب، دقيق (.folded)
+Flame graph, sampled (.folded)	مخطط اللهب، بالعينات (.folded)
+Flip Portrait / Landscape	تبديل عمودي / أفقي
+Float in Window	عرض عائم في نافذة
+Floating Mobile Windows (drag / resize / tap title to collapse)	نوافذ الجوال العائمة (اسحب / غيّر الحجم / المس العنوان للطي)
+Floor Collision (keep rig feet flush with the ground)	تصادم الأرضية (إبقاء أقدام الهيكل ملاصقة للأرض)
+Fly to	الطيران إلى
+Folder init file	ملف تهيئة المجلد
+Forget	نسيان
+Frame Rate (FPS)	معدل الإطارات (FPS)
+Frame Time	زمن الإطار
+From GitHub Link	من رابط GitHub
+From Local File	من ملف محلي
+Fullscreen viewport & plugins (hides Studio GUI)	منفذ بملء الشاشة والإضافات (يخفي واجهة الاستوديو)
+GPU & Display Info	معلومات معالج الرسوميات والعرض
+GPU Scene Time	زمن المشهد على معالج الرسوميات
+GROUPS	المجموعات
+Generate	توليد
+Generate Smart Bones	توليد العظام الذكية
+Gizmo:	الأداة:
+Glob patterns, one per line (relative to the project folder):	أنماط Glob، نمط في كل سطر (نسبة إلى مجلد المشروع):
+Graphics Adapter	محوّل الرسوميات
+Gravity	الجاذبية
+Gravity (Workspace.Gravity)	الجاذبية (Workspace.Gravity)
+Grid	الشبكة
+Grid Density	كثافة الشبكة
+Hide	إخفاء
+Hide Group	إخفاء المجموعة
+Hide Multi-Client Split View bar	إخفاء شريط العرض المقسّم متعدد العملاء
+Hide for 12 hours	إخفاء لمدة 12 ساعة
+Hide this template (Reset brings it back)	إخفاء هذا القالب (تعيده إعادة الضبط)
+Hot lines (self samples)	الأسطر الساخنة (عينات ذاتية)
+Humanoid Stats	إحصاءات Humanoid
+If Team Create is stuck on Roblox's server, use Project Recovery to disable or reset Team Create, publish as a new experience, or save a .rbxl backup.	إذا علق الإنشاء الجماعي على خادم Roblox فاستخدم استرداد المشروع لتعطيله أو إعادة ضبطه، أو انشر كتجربة جديدة، أو احفظ نسخة .rbxl احتياطية.
+Ignored files	الملفات المتجاهَلة
+Import a local .rbxm, .rbxmx, .lua, or .luau file.	استيراد ملف .rbxm أو .rbxmx أو .lua أو .luau محلي.
+Import baked frames from ReplicatedStorage.CameraShakifyTrack	استيراد الإطارات المخبوزة من ReplicatedStorage.CameraShakifyTrack
+Include instances that aren't scripts	تضمين الكائنات التي ليست سكربتات
+Include warnings	تضمين التحذيرات
+JUMP TO	انتقال إلى
+Join Surfaces	أسطح الوصل
+Jump Height (CharacterJumpHeight)	ارتفاع القفز (CharacterJumpHeight)
+Jump Power (CharacterJumpPower)	قوة القفز (CharacterJumpPower)
+Keep 3D Bone Overlay Visible	إبقاء طبقة العظام ثلاثية الأبعاد ظاهرة
+Keep a sourcemap up to date (luau-lsp reads it)	إبقاء خريطة المصدر محدّثة (يقرؤها luau-lsp)
+Keep a sourcemap.json up to date (for luau-lsp)	إبقاء sourcemap.json محدّثاً (لـ luau-lsp)
+Keep server's	إبقاء نسخة الخادم
+Keep the Tunnel Running	إبقاء النفق قيد التشغيل
+Keep the place's version; these files sync again when they next change	إبقاء نسخة المكان؛ تتزامن هذه الملفات مجدداً عند تغيّرها
+Keeps this place open and links the new folder to it (Place wins: nothing in the place changes)	يُبقي هذا المكان مفتوحاً ويربط المجلد الجديد به (الأولوية للمكان: لا يتغير شيء فيه)
+Keyboard	لوحة المفاتيح
+Keyboard and Mouse	لوحة المفاتيح والفأرة
+Keyframe Easing	تخفيف الإطار المفتاحي
+Keyframe Enabled, Rate/Brightness & Range/Size at playhead	تفعيل الإطار المفتاحي والمعدل/السطوع والمدى/الحجم عند مؤشر التشغيل
+Keyframe Events	أحداث الإطارات المفتاحية
+Layered Clothing (WrapLayer)	الملابس متعددة الطبقات (WrapLayer)
+Layered Clothing / Wrap Inspector	الملابس متعددة الطبقات / مفتش Wrap
+Layered Clothing Enabled	تفعيل الملابس متعددة الطبقات
+Leave without these edits?	المغادرة دون هذه التعديلات؟
+Legacy scripts (.client files are LocalScripts; off: Scripts with RunContext)	سكربتات قديمة (ملفات .client هي LocalScripts؛ عند الإيقاف: Scripts مع RunContext)
+Line endings	نهايات الأسطر
+Link to GUI	ربط بالواجهة
+List	قائمة
+Live place: changes will be sent to the server without asking. Continue?	مكان مباشر: ستُرسل التغييرات إلى الخادم دون سؤال. المتابعة؟
+Live script edits are kept as private drafts until you commit them	تُحفظ تعديلات السكربت المباشرة كمسودات خاصة حتى تعتمدها
+Loading groups...	جارٍ تحميل المجموعات...
+Local Place Security	أمان المكان المحلي
+Local Port	المنفذ المحلي
+Local place (not linked to a Roblox Experience). Use File > Publish to Roblox to create one.	مكان محلي (غير مرتبط بتجربة Roblox). استخدم ملف > النشر على Roblox لإنشاء تجربة.
+Loop	تكرار
+MCP Studio Bridge	جسر MCP للاستوديو
+MCP server URL	رابط خادم MCP
+Material: select parts first	المادة: حدد قطعاً أولاً
+Color: select parts first	اللون: حدد قطعاً أولاً
+Max Angle (°)	أقصى زاوية (°)
+Max Slope Angle (CharacterMaxSlopeAngle)	أقصى زاوية انحدار (CharacterMaxSlopeAngle)
+Minimize panel	تصغير اللوحة
+More categories: Customize	فئات أكثر: تخصيص
+Move to Window	نقل إلى نافذة
+Move viewport camera & tap '+ Key Cam' to animate camera CFrame + FOV.	حرّك كاميرا المنفذ والمس «+ إطار مفتاحي للكاميرا» لتحريك CFrame وزاوية الرؤية.
+Multi-line	متعدد الأسطر
+My Asset	أصلي
+My draft	مسودتي
+New script files	ملفات السكربت الجديدة
+Next Play Rig:	هيكل التشغيل التالي:
+No CollectionService tags in this place yet. Add one above.	لا توجد وسوم CollectionService في هذا المكان بعد. أضف واحداً أعلاه.
+No GPU renderer active	لا يوجد معالج رسوميات نشط
+No Humanoid child found on this rig.	لا يوجد Humanoid فرعي في هذا الهيكل.
+No KeyframeSequence selected.	لم يتم تحديد KeyframeSequence.
+No MCP activity yet	لا يوجد نشاط MCP بعد
+No Motor6D / AnimationConstraint / Bone joints found on this rig.	لا توجد مفاصل Motor6D / AnimationConstraint / Bone في هذا الهيكل.
+No Rig or Workspace available.	لا يوجد هيكل أو مساحة عمل متاحة.
+No Rig or target selected. Select any Rig, Part, MeshPart, or Model in Workspace to animate.	لم يُحدَّد هيكل أو هدف. حدد أي Rig أو Part أو MeshPart أو Model في مساحة العمل لتحريكه.
+No Rig selected or found in Workspace.	لم يُحدَّد هيكل ولم يوجد في مساحة العمل.
+No Studio install found.	لم يُعثر على تثبيت للاستوديو.
+No StyleSheets in this place yet. Click + StyleSheet to create one in ReplicatedStorage.	لا توجد أوراق أنماط في هذا المكان بعد. انقر «+ ورقة أنماط» لإنشاء واحدة في ReplicatedStorage.
+No Templates to display.	لا توجد قوالب للعرض.
+No WrapLayer or WrapTarget instances found on the selected rig.	لا توجد كائنات WrapLayer أو WrapTarget في الهيكل المحدد.
+No breakpoints match the current filter.	لا توجد نقاط توقف مطابقة للتصفية الحالية.
+No breakpoints set. Click the line-number gutter in any Script Editor to toggle a breakpoint.	لا توجد نقاط توقف. انقر هامش أرقام الأسطر في أي محرر سكربت لتبديل نقطة توقف.
+No config files created yet.	لم تُنشأ ملفات تهيئة بعد.
+No counters recorded yet (they are sampled while the profiler records).	لم تُسجَّل عدّادات بعد (تؤخذ عيناتها أثناء تسجيل محلل الأداء).
+No diagnostic entries yet…	لا توجد مدخلات تشخيص بعد…
+No effect in rustudio yet (scripts can still read it through settings())	لا تأثير له في rustudio بعد (ما زال بإمكان السكربتات قراءته عبر settings())
+No experience events yet. Create one below.	لا توجد أحداث للتجربة بعد. أنشئ حدثاً أدناه.
+No file selected	لم يُحدَّد ملف
+No folder-based project is currently open.	لا يوجد مشروع قائم على مجلد مفتوح حالياً.
+No groups	لا توجد مجموعات
+No items to show.	لا توجد عناصر للعرض.
+No local variables in the current stack frame.	لا توجد متغيرات محلية في إطار المكدس الحالي.
+No matching assets found.	لم يُعثر على أصول مطابقة.
+No places opened from Roblox yet. Open one from another tab, or by ID or URL below.	لم تُفتح أماكن من Roblox بعد. افتح واحداً من تبويب آخر أو بالمعرّف أو الرابط أدناه.
+No recorded actions yet.	لا توجد إجراءات مسجلة بعد.
+No results found	لم يُعثر على نتائج
+No scripts are open in the Script Editor yet.	لا توجد سكربتات مفتوحة في محرر السكربت بعد.
+No scripts found.	لم يُعثر على سكربتات.
+No stack frames captured.	لم تُلتقط إطارات مكدس.
+No syntax errors or warnings found.	لم يُعثر على أخطاء نحوية أو تحذيرات.
+No uncommitted Team Create script drafts.	لا توجد مسودات سكربت للإنشاء الجماعي غير معتمدة.
+No watch expressions. Add a local variable name above or click + on any local below.	لا توجد تعابير مراقبة. أضف اسم متغير محلي أعلاه أو انقر + على أي متغير محلي أدناه.
+None requested	لا شيء مطلوب
+Not checked yet.	لم يُفحص بعد.
+Notifications: not in rustudio yet	الإشعارات: غير متوفرة في rustudio بعد
+Number of simulated clients for Server & Clients	عدد العملاء المحاكين لوضع الخادم والعملاء
+Official Roblox Plugins Offline	إضافات Roblox الرسمية غير متاحة دون اتصال
+Once complete, restart or reopen Clip Editor to use the official plugin. You can also continue offline with the built-in editor.	عند الاكتمال أعد تشغيل محرر المقاطع أو افتحه مجدداً لاستخدام الإضافة الرسمية. يمكنك أيضاً المتابعة دون اتصال بالمحرر المدمج.
+Only show items that contain one or more of the following instances	عرض العناصر التي تحتوي على كائن واحد أو أكثر من الكائنات التالية فقط
+Open Project Recovery to disable/reset Team Create, publish as a new experience, or save a .rbxl backup	افتح استرداد المشروع لتعطيل الإنشاء الجماعي أو إعادة ضبطه، أو للنشر كتجربة جديدة، أو لحفظ نسخة .rbxl احتياطية
+Open Project Recovery tools for this Team Create local copy	فتح أدوات استرداد المشروع لهذه النسخة المحلية من الإنشاء الجماعي
+Open Roblox's newer version (your unsaved changes are discarded)	فتح النسخة الأحدث من Roblox (تُهمل تغييراتك غير المحفوظة)
+Open Rustudio Performance →	فتح أداء Rustudio ←
+Open one with File > Open from Roblox to edit its Roblox Basic Info here. Local Security, Avatar and World tabs still work.	افتح تجربة عبر ملف > فتح من Roblox لتعديل معلوماتها الأساسية هنا. تبقى تبويبات الأمان المحلي والأفاتار والعالم تعمل.
+Open or publish this place to Roblox to configure experience playability and permissions.	افتح هذا المكان من Roblox أو انشره عليها لضبط إمكانية اللعب والأذونات.
+Open the local copy and launch Project Recovery to unstick Team Create or save elsewhere	افتح النسخة المحلية وشغّل استرداد المشروع لفك تعثر الإنشاء الجماعي أو للحفظ في مكان آخر
+Opening public tunnel and registering with relay…	جارٍ فتح النفق العام والتسجيل لدى المرحّل…
+Opt-in experimental and platform features. Changes are saved automatically.	ميزات تجريبية وميزات خاصة بالمنصة بالاشتراك الاختياري. تُحفظ التغييرات تلقائياً.
+Outfit skin colours	ألوان بشرة الزي
+Overwriting this Team Create place replaces its server version with your local copy.	الكتابة فوق مكان الإنشاء الجماعي هذا تستبدل نسخته على الخادم بنسختك المحلية.
+PLACES	الأماكن
+Part Properties	خصائص القطعة
+Paste .ROBLOSECURITY cookie	الصق كوكي .ROBLOSECURITY
+Paste a GitHub repo link (https://github.com/owner/repo) or a direct .luau/.lua/.rbxm/.rbxmx file link.	الصق رابط مستودع GitHub (https://github.com/owner/repo) أو رابطاً مباشراً لملف .luau/.lua/.rbxm/.rbxmx.
+Paste your 100-character Connect Code directly into the chat.	الصق رمز الاتصال المكوّن من 100 حرف مباشرة في المحادثة.
+Path to .lua / .luau file…	مسار ملف .lua / .luau…
+Pattern	النمط
+Pause execution at a breakpoint to inspect local variables.	أوقف التنفيذ عند نقطة توقف لفحص المتغيرات المحلية.
+Pause: not in rustudio yet	الإيقاف المؤقت: غير متوفر في rustudio بعد
+Pending Tool Evals	تقييمات الأدوات المعلّقة
+Permanent Cloud Link	رابط سحابي دائم
+Permanent MCP URL	رابط MCP دائم
+Physical drags and handle moves / scales stop where parts would overlap	يتوقف السحب الفيزيائي وتحريك/تحجيم المقابض عند تداخل القطع
+Pick Selected Target	اختيار الهدف المحدد
+Pick color	اختيار لون
+Place in front of camera	وضع أمام الكاميرا
+Places you open from Roblox show up here.	تظهر هنا الأماكن التي تفتحها من Roblox.
+Playback Speed	سرعة التشغيل
+Please keep Rustudio open while downloading…	يرجى إبقاء Rustudio مفتوحاً أثناء التنزيل…
+Pop Out	فصل في نافذة
+Preparing offline-ready Studio packages	جارٍ تجهيز حزم الاستوديو للعمل دون اتصال
+Preparing scripts, physics, and character…	جارٍ تجهيز السكربتات والفيزياء والشخصية…
+Presets keep their own skin tones instead of Studio's grey	تحتفظ الإعدادات المسبقة بألوان بشرتها بدلاً من الرمادي الافتراضي للاستوديو
+Press Refresh to list them.	اضغط «تحديث» لعرضها.
+Press Refresh to list your groups.	اضغط «تحديث» لعرض مجموعاتك.
+Previous Session Crashed	انهارت الجلسة السابقة
+Price	السعر
+Process Memory (RSS)	ذاكرة العملية (RSS)
+Profiler	محلل الأداء
+Project Recovery	استرداد المشروع
+Project Settings configure folder-based (Rojo / Argon) projects, including script sync rules, ignore globs, line endings, and sourcemaps.	تضبط إعدادات المشروع المشاريع القائمة على المجلدات (Rojo / Argon)، بما فيها قواعد مزامنة السكربتات وأنماط التجاهل ونهايات الأسطر وخرائط المصدر.
+Publish or open a Roblox experience to configure Paid Access and Private Servers.	انشر تجربة على Roblox أو افتحها لضبط الوصول المدفوع والخوادم الخاصة.
+Puffiness	الانتفاخ
+Puffiness:	الانتفاخ:
+Re-check network connection now	إعادة فحص اتصال الشبكة الآن
+Re-download and reload this plugin	إعادة تنزيل هذه الإضافة وتحميلها
+Recover Changes	استرداد التغييرات
+Recover Project…	استرداد المشروع…
+Regenerate	إعادة التوليد
+Relative To	نسبةً إلى
+Relay & Server	المرحّل والخادم
+Relay URL	رابط المرحّل
+Render Target	هدف العرض
+Replace place file…	استبدال ملف المكان…
+Replaces StarterPlayer.StarterCharacter; Play spawns it instead of the avatar.	يستبدل StarterPlayer.StarterCharacter؛ يُنشئه التشغيل بدلاً من الأفاتار.
+Report Item	الإبلاغ عن عنصر
+Reset failed edits and attempt to re-synchronize them with the server	إعادة ضبط التعديلات الفاشلة ومحاولة مزامنتها مع الخادم مجدداً
+Restore local plugins from Download/Rustudio/Plugins/	استعادة الإضافات المحلية من Download/Rustudio/Plugins/
+Return to Rustudio GUI (Esc)	العودة إلى واجهة Rustudio (Esc)
+Revert & Publish	تراجع ونشر
+Revert place version?	التراجع عن إصدار المكان؟
+Rig	الهيكل
+Rig Joints (Motor6D / Bone)	مفاصل الهيكل (Motor6D / Bone)
+Roblox API Access	الوصول إلى واجهات Roblox البرمجية
+Roblox Places	أماكن Roblox
+Roblox Studio Assets Unavailable	أصول Roblox Studio غير متاحة
+Roblox is still starting a cold Team Create server (this can take 25–60s). You can keep waiting or open a local copy.	ما زال Roblox يبدأ تشغيل خادم الإنشاء الجماعي (قد يستغرق 25–60 ثانية). يمكنك الانتظار أو فتح نسخة محلية.
+Rotates the local Bearer token and re-syncs the active relay	يبدّل رمز Bearer المحلي ويعيد مزامنة المرحّل النشط
+Run UGC Validation	تشغيل التحقق من UGC
+Run a Luau command… (Enter to run, ↑/↓ history)	شغّل أمر Luau… (Enter للتنفيذ، ↑/↓ للسجل)
+Rustudio could not download Roblox Studio's built-in assets (default character, player scripts, fonts, and textures) over the network.	تعذّر على Rustudio تنزيل أصول Roblox Studio المدمجة (الشخصية الافتراضية وسكربتات اللاعب والخطوط والخامات) عبر الشبكة.
+Rustudio will use its built-in Animation Editor & Avatar tools for now. Connect to the internet and tap Retry to download the official plugins.	سيستخدم Rustudio محرر الرسوم المتحركة وأدوات الأفاتار المدمجة حالياً. اتصل بالإنترنت واضغط «إعادة المحاولة» لتنزيل الإضافات الرسمية.
+Sampling	أخذ العينات
+Save your version on top of theirs	حفظ نسختك فوق نسختهم
+Saved directly to Workspace and StarterPlayer with undo support.	يُحفظ مباشرة في Workspace وStarterPlayer مع دعم التراجع.
+Saved with the place (StarterPlayer.GameSettingsAvatar), so Play uses it here and in Roblox.	يُحفظ مع المكان (StarterPlayer.GameSettingsAvatar) ليستخدمه التشغيل هنا وفي Roblox.
+Script Injection	حقن السكربت
+Script profile (.json)	ملف تعريف السكربت (.json)
+Scripts	السكربتات
+See All  ›	عرض الكل ›
+See what's possible on Roblox in popular genres with our ready-made experiences, or start from scratch.	اكتشف ما يمكن عمله على Roblox في الأنواع الشائعة عبر تجارب جاهزة، أو ابدأ من الصفر.
+Select 2 or more Parts or Models to align.	حدد قطعتين أو نموذجين أو أكثر للمحاذاة.
+Select Attachment	تحديد المرفق
+Select Handle	تحديد المقبض
+Select Parts	تحديد القطع
+Select a GuiObject to apply presets.	حدد GuiObject لتطبيق الإعدادات المسبقة.
+Select a MeshPart/Part above to convert it into an Accessory, or select an existing Accessory to fit it.	حدد MeshPart/Part أعلاه لتحويلها إلى إكسسوار، أو حدد إكسسواراً موجوداً لضبطه.
+Select a Rig, Part, MeshPart, or Model and a Clip to animate.	حدد هيكلاً أو قطعة أو نموذجاً ومقطعاً لتحريكه.
+Select a joint to inspect and edit its animation curves.	حدد مفصلاً لفحص منحنيات حركته وتعديلها.
+Select an asset to view its details.	حدد أصلاً لعرض تفاصيله.
+Select or spawn a character rig first.	حدد هيكل شخصية أو أنشئه أولاً.
+Selection Bounding Box	صندوق إحاطة التحديد
+Serializing .rbxm and uploading to Roblox Cloud...	جارٍ تسلسل .rbxm ورفعه إلى سحابة Roblox...
+Server Authority is active for this playtest	سلطة الخادم مفعّلة في هذا الاختبار
+Set thumbnail…	تعيين الصورة المصغرة…
+Setup Guide ->	دليل الإعداد ->
+Shortcut	الاختصار
+Show Context	إظهار السياق
+Show Performance Overlay	إظهار طبقة الأداء
+Show Source	إظهار المصدر
+Show Timestamp	إظهار الوقت
+Show all (Luau settings())	إظهار الكل (Luau settings())
+Shows a code to confirm on roblox.com, in the browser you're signed in to	يعرض رمزاً لتأكيده على roblox.com في المتصفح المسجَّل الدخول فيه
+Shut Off (Unload)	إيقاف (إلغاء التحميل)
+Sign in (top right) to see outfits, friends and other players.	سجّل الدخول (أعلى اليمين) لرؤية الأزياء والأصدقاء واللاعبين الآخرين.
+Sign in to your Roblox account first to manage Team Create and invite collaborators.	سجّل الدخول إلى حساب Roblox أولاً لإدارة الإنشاء الجماعي ودعوة المتعاونين.
+Signed out: installed plugins and updates need you to sign in (File > Account).	تم تسجيل الخروج: تتطلب الإضافات المثبّتة والتحديثات تسجيل الدخول (ملف > الحساب).
+Simulation State	حالة المحاكاة
+Smart Bones	العظام الذكية
+Snap moves to the grid	إلصاق الحركة بالشبكة
+Snap rotation	إلصاق الدوران
+Snap the dragged selection's edges and centre to the target's (Shift+C)	إلصاق حواف المحدد المسحوب ومركزه بحواف الهدف ومركزه (Shift+C)
+Snap to Parts	الإلصاق بالقطع
+Solid Modeling	النمذجة الصلبة
+Some services (Workspace or StarterPlayer) are missing from this place.	بعض الخدمات (Workspace أو StarterPlayer) غير موجودة في هذا المكان.
+Someone saved this place since you opened it	حفظ شخص ما هذا المكان منذ فتحتَه
+Sourcemap	خريطة المصدر
+Speed	السرعة
+Stable HTTPS endpoint & 100-char Connect Code for Claude and ChatGPT.	نقطة HTTPS مستقرة ورمز اتصال من 100 حرف لـ Claude وChatGPT.
+Start (UTC)	البداية (UTC)
+Start the tunnel above before sending commands. On Android, Rustudio runs a background Foreground Service so MCP stays alive while switching apps.	شغّل النفق أعلاه قبل إرسال الأوامر. في Android يشغّل Rustudio خدمة تعمل في المقدمة لتبقى MCP حيّة أثناء التنقل بين التطبيقات.
+Stiffness	الصلابة
+Stiffness:	الصلابة:
+Still receiving place data from Roblox; large places can take a minute, or you can open a local copy.	ما زالت بيانات المكان تصل من Roblox؛ قد تستغرق الأماكن الكبيرة دقيقة، أو يمكنك فتح نسخة محلية.
+Stop Play mode to change Avatar Type.	أوقف وضع التشغيل لتغيير نوع الأفاتار.
+Stop Play to align objects.	أوقف التشغيل لمحاذاة الكائنات.
+Stop Play to edit collision groups on the Edit DataModel.	أوقف التشغيل لتعديل مجموعات التصادم في DataModel الخاص بالتعديل.
+Stop Play to insert instances into the Edit DataModel.	أوقف التشغيل لإدراج كائنات في DataModel الخاص بالتعديل.
+Stop syncing; the place keeps what it has	إيقاف المزامنة؛ يحتفظ المكان بما لديه
+Stopped — start Play to debug scripts.	متوقف — ابدأ التشغيل لتنقيح السكربتات.
+Strands	الخصل
+Studio Access to API Services requires a place opened from or published to Roblox.	يتطلب وصول الاستوديو إلى خدمات API مكاناً مفتوحاً من Roblox أو منشوراً عليها.
+Switch between built-in palettes or import your own custom XML theme.	بدّل بين السمات المدمجة أو استورد سمة XML خاصة بك.
+Sync rules	قواعد المزامنة
+Synced	متزامن
+Synced to files:	متزامن مع الملفات:
+System Picker	منتقي النظام
+Tab	تبويب
+Tap a joint in the Dope Sheet or 3D viewport to edit its pose.	المس مفصلاً في جدول الحركة أو المنفذ ثلاثي الأبعاد لتعديل وضعيته.
+Team Create is on for this experience. Reopen the live session to merge current changes.	الإنشاء الجماعي مفعّل لهذه التجربة. أعد فتح الجلسة المباشرة لدمج التغييرات الحالية.
+Team Create requires a published Roblox experience. Publish this place first, then turn on Team Create and invite teammates.	يتطلب الإنشاء الجماعي تجربة Roblox منشورة. انشر هذا المكان أولاً ثم فعّل الإنشاء الجماعي وادعُ أعضاء الفريق.
+Team Create server is stuck or unreachable.	خادم الإنشاء الجماعي متعثر أو لا يمكن الوصول إليه.
+Teleport Camera to Selection (F)	نقل الكاميرا إلى التحديد (F)
+The destination was created. Select Retry to upload to this place.	أُنشئت الوجهة. اختر «إعادة المحاولة» للرفع إلى هذا المكان.
+The plugin is published private, not for sale.	الإضافة منشورة بشكل خاص وليست للبيع.
+The server's DataModel: Scripts, ServerStorage, physics	DataModel الخاص بالخادم: السكربتات وServerStorage والفيزياء
+This is a local copy	هذه نسخة محلية
+This place has no StarterPlayer.	ليس لهذا المكان StarterPlayer.
+This place isn't on Roblox: it was opened from a file or made here.	هذا المكان ليس على Roblox: فُتح من ملف أو أُنشئ هنا.
+This place was opened from its project folder, so the files are the truth: edits sync both ways and Ctrl+S writes them. File Sync isn't needed.	فُتح هذا المكان من مجلد مشروعه، فالملفات هي المرجع: تتزامن التعديلات في الاتجاهين ويكتبها Ctrl+S. لا حاجة إلى مزامنة الملفات.
+This place was opened from its project folder: the files are the truth, edits sync both ways and Ctrl+S writes them. Nothing to attach.	فُتح هذا المكان من مجلد مشروعه: الملفات هي المرجع، وتتزامن التعديلات في الاتجاهين ويكتبها Ctrl+S. لا شيء للربط.
+This script is not in the DataModel being shown (it may belong to the edit copy while playing).	هذا السكربت ليس في DataModel المعروض (قد يتبع نسخة التعديل أثناء التشغيل).
+Thread	الخيط
+Tile Size	حجم البلاطة
+Timeline Settings	إعدادات الخط الزمني
+Tip: Personal games require Roblox Friends for Edit access (anyone can be invited for Play).	نصيحة: تتطلب الألعاب الشخصية أصدقاء Roblox لصلاحية التعديل (يمكن دعوة أي شخص للعب).
+Toggle live Team Create diagnostic log	تبديل سجل تشخيص الإنشاء الجماعي المباشر
+Toggle multi-select mode (tap rows to add/remove from selection)	تبديل وضع التحديد المتعدد (المس الصفوف لإضافتها إلى التحديد أو إزالتها)
+Toggle side-by-side row vs 2-column grid layout	تبديل تخطيط الصفوف المتجاورة أو الشبكة ذات العمودين
+Tool Permissions	أذونات الأدوات
+Tool calls from Claude, ChatGPT, or CLI clients will appear here in real time.	ستظهر هنا استدعاءات الأدوات من Claude أو ChatGPT أو عملاء سطر الأوامر لحظة وقوعها.
+Touch	اللمس
+Touch Emulation active (UserInputService.TouchEnabled = true)	محاكاة اللمس مفعّلة (UserInputService.TouchEnabled = true)
+Tried before the defaults, top first. Pattern matches the file name or its path in the project.	تُجرَّب قبل الافتراضيات، الأعلى أولاً. يطابق النمط اسم الملف أو مساره في المشروع.
+Try different keywords or remove filters.	جرّب كلمات مختلفة أو أزل عوامل التصفية.
+Type Roblox username or User ID…	اكتب اسم مستخدم Roblox أو معرّفه…
+UGC Validation	التحقق من UGC
+Unlock	فتح القفل
+Usages (In Experience)	الاستخدامات (في التجربة)
+Use	استخدام
+Use .lua instead of .luau	استخدام .lua بدلاً من .luau
+Use Bounding Boxes	استخدام صناديق الإحاطة
+Use Built-In (Offline)	استخدام المدمج (دون اتصال)
+Use Selected	استخدام المحدد
+Use as StarterCharacter	استخدام كـ StarterCharacter
+Use file's	استخدام نسخة الملف
+Use server version	استخدام نسخة الخادم
+Using Roblox's built-in plugin (change in Studio Settings > rustudio)	استخدام إضافة Roblox المدمجة (غيّر ذلك من إعدادات الاستوديو > rustudio)
+Verifying latest release & offline cache	جارٍ التحقق من أحدث إصدار والتخزين دون اتصال
+Waiting for Android System Picker…	بانتظار منتقي نظام Android…
+Walk Speed (CharacterWalkSpeed)	سرعة المشي (CharacterWalkSpeed)
+Watch variable name…	اسم المتغير المراقَب…
+Where in rustudio's source this scope is opened	موضع فتح هذا النطاق في مصدر rustudio
+Wind / Sway	الرياح / التمايل
+Without a token, any program on this device can control Rustudio.	بدون رمز، يمكن لأي برنامج على هذا الجهاز التحكم في Rustudio.
+World & Character Defaults	الإعدادات الافتراضية للعالم والشخصية
+Write it now	اكتبه الآن
+Write this place out as a new project folder and attach it	كتابة هذا المكان كمجلد مشروع جديد وربطه به
+Writes this place as a Rojo / Argon project folder: scripts become files, the rest stays in a place file beside the project.	يكتب هذا المكان كمجلد مشروع Rojo / Argon: تصبح السكربتات ملفات ويبقى الباقي في ملف مكان بجوار المشروع.
+You are not signed in to a Roblox account. Sign in first to publish.	لم تسجّل الدخول إلى حساب Roblox. سجّل الدخول أولاً للنشر.
+You aren't in a group that can create assets.	لست في مجموعة يمكنها إنشاء الأصول.
+Your Roblox session may have expired or this account lacks Team Create edit access. Try signing in again, or use Open Local Copy.	ربما انتهت جلسة Roblox أو ليس لهذا الحساب صلاحية تعديل الإنشاء الجماعي. جرّب تسجيل الدخول مجدداً أو استخدم «فتح نسخة محلية».
+Your place changes were published, but the experience's live R6/R15 avatar setting on Roblox may still reflect the previous value.	نُشرت تغييرات مكانك، لكن إعداد أفاتار R6/R15 المباشر للتجربة على Roblox قد يعرض القيمة السابقة.
+↑ Ascending	↑ تصاعدي
+↓ Descending	↓ تنازلي
+↑ Step Out	↑ الخروج من الدالة
+↓ Step Into	↓ الدخول في الدالة
+⤵ Step Over	⤵ تخطي الدالة
+▶ Continue	▶ متابعة
+▸ Current State	▸ الحالة الحالية
+● Recording	● جارٍ التسجيل
+⚠ Current UI size may be too small for your screen	⚠ قد يكون حجم الواجهة الحالي صغيراً جداً لشاشتك
+⚠ Toolbox inventory will be deprecated soon. Manage your inventory using the new Asset Manager.	⚠ سيتوقف مخزون صندوق الأدوات قريباً. أدِر مخزونك عبر مدير الأصول الجديد.
+⛶ Full	⛶ ملء الشاشة
+⤡ Exit	⤡ خروج
+⏸ Pause	⏸ إيقاف مؤقت
+↻ Land	↻ أفقي
+↻ Port	↻ عمودي
+Attach Part	إرفاق قطعة
+File Sync	مزامنة الملفات
+Adaptive…	تكيفي…
