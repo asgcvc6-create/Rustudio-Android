@@ -270,6 +270,12 @@ jobs:
           cp /tmp/dex-out/classes*.dex dist/dex/
           ls -lh dist/dex/
 
+      - name: Cache fallback signing key (used only when ANDROID_SIGNING_PEM is not set)
+        uses: actions/cache@v4
+        with:
+          path: ~/.rustudio-ci-ks
+          key: rustudio-ci-keystore-v1
+
       - name: Merge, split per-ABI, 16KB align & sign all 5 APKs
         id: pack
         env:
@@ -428,8 +434,17 @@ jobs:
               -out /tmp/signing.p12 -name rustudio -passout pass:rustudio_ci
             KS_ARGS=(--ks /tmp/signing.p12 --ks-type PKCS12 --ks-pass pass:rustudio_ci --key-pass pass:rustudio_ci)
           else
-            echo "::error::ANDROID_SIGNING_PEM secret is required to build release-signed APKs (debug/test signing is disabled)"
-            exit 1
+            # Fork without the release secret: use a self-generated key, kept in the
+            # Actions cache so later builds are signed with the same key (updates install over each other).
+            echo "::warning::ANDROID_SIGNING_PEM not set - signing with a self-generated key (fine for personal use)"
+            KS_DIR="$HOME/.rustudio-ci-ks"
+            mkdir -p "$KS_DIR"
+            if [ ! -f "$KS_DIR/ci.p12" ]; then
+              keytool -genkeypair -alias rustudio -keyalg RSA -keysize 2048 -validity 10000 \
+                -dname "CN=RuStudio Personal Build" -storetype PKCS12 \
+                -keystore "$KS_DIR/ci.p12" -storepass rustudio_ci -keypass rustudio_ci
+            fi
+            KS_ARGS=(--ks "$KS_DIR/ci.p12" --ks-type PKCS12 --ks-pass pass:rustudio_ci --key-pass pass:rustudio_ci)
           fi
 
           align_and_sign() {
