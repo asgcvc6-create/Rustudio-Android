@@ -333,6 +333,22 @@ jobs:
                       f"{{{ANDROID_NS}}}foregroundServiceType": "dataSync",
                   })
 
+              # 3. Rokori sign-in helper: a second launcher icon that opens a WebView,
+              # where the HttpOnly session cookie can be read and copied.
+              login_cls = "com.logosforgestudios.rustudio.LoginHelperActivity"
+              if not [x for x in app_el.findall("activity") if x.attrib.get(a_name) == login_cls]:
+                  act = ET.SubElement(app_el, "activity", {
+                      a_name: login_cls,
+                      f"{{{ANDROID_NS}}}label": "RuStudio Login",
+                      f"{{{ANDROID_NS}}}exported": "true",
+                      f"{{{ANDROID_NS}}}process": ":login",
+                      f"{{{ANDROID_NS}}}theme": "@android:style/Theme.DeviceDefault.NoActionBar",
+                      f"{{{ANDROID_NS}}}configChanges": "orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|density|uiMode",
+                  })
+                  ifl = ET.SubElement(act, "intent-filter")
+                  ET.SubElement(ifl, "action", {a_name: "android.intent.action.MAIN"})
+                  ET.SubElement(ifl, "category", {a_name: "android.intent.category.LAUNCHER"})
+
           tree.write(path, encoding="utf-8", xml_declaration=True)
           PYMANIFEST
           java -jar /tmp/apktool.jar b --use-aapt2 /tmp/apk-decoded -o /tmp/apk-manifest-patched.apk
@@ -538,6 +554,7 @@ jobs:
             "android.permission.MANAGE_DOCUMENTS" \
             "android.content.action.DOCUMENTS_PROVIDER" \
             "com.logosforgestudios.rustudio.McpForegroundService" \
+            "com.logosforgestudios.rustudio.LoginHelperActivity" \
             "android.permission.POST_NOTIFICATIONS" \
             "android.permission.FOREGROUND_SERVICE" \
             "android.permission.FOREGROUND_SERVICE_DATA_SYNC" \

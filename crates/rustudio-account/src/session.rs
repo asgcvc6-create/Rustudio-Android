@@ -117,7 +117,26 @@ impl Cookie {
         {
             s = trim_cookie_ws(strip_matching_quotes(trim_cookie_ws(rest)));
         }
-        let extracted = if let Some(val) = s.split(';').find_map(|part| {
+        // Another platform's session cookie pasted as `NAME=VALUE`: keep the
+        // value and remember the name (the request middleware sends it).
+        let mut other_name: Option<&str> = None;
+        if crate::platform::current() != crate::platform::Platform::Roblox && !s.contains(';') {
+            if let Some((n, rest)) = s.split_once('=') {
+                let n = trim_cookie_ws(n);
+                if !rest.is_empty()
+                    && !rest.starts_with('=')
+                    && !n.is_empty()
+                    && n.len() <= 64
+                    && !n.eq_ignore_ascii_case(".ROBLOSECURITY")
+                    && n.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-'))
+                {
+                    other_name = Some(n);
+                }
+            }
+        }
+        let extracted = if let Some(val) = other_name.and_then(|_| s.split_once('=').map(|x| x.1)) {
+            val
+        } else if let Some(val) = s.split(';').find_map(|part| {
             let (name, val) = part.split_once('=')?;
             trim_cookie_ws(name)
                 .eq_ignore_ascii_case(".ROBLOSECURITY")
@@ -137,6 +156,9 @@ impl Cookie {
             .collect();
         if cleaned.is_empty() || cleaned.bytes().any(|b| b < 0x21 || b >= 0x7f) {
             return None;
+        }
+        if let Some(n) = other_name {
+            crate::platform::remember_cookie_name(n);
         }
         Some(Cookie(cleaned))
     }

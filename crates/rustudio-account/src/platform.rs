@@ -24,7 +24,6 @@
 //! request is never sent anywhere but the platform the person selected.
 
 use std::sync::atomic::{AtomicU8, Ordering};
-use std::sync::OnceLock;
 
 use ureq::http::{HeaderValue, Request, Response, Uri};
 use ureq::middleware::MiddlewareNext;
@@ -127,15 +126,58 @@ fn map_origin(value: &str) -> Option<String> {
     Some(format!("{scheme}://{new_host}{}", &rest[host_end..]))
 }
 
-fn cookie_name() -> Option<&'static str> {
-    static NAME: OnceLock<Option<String>> = OnceLock::new();
-    NAME.get_or_init(|| {
-        std::env::var("RUSTUDIO_PLATFORM_COOKIE")
-            .ok()
-            .map(|n| n.trim().trim_end_matches('=').to_owned())
-            .filter(|n| !n.is_empty() && n != ".ROBLOSECURITY")
-    })
-    .as_deref()
+static COOKIE_NAME: std::sync::RwLock<Option<Option<String>>> = std::sync::RwLock::new(None);
+
+fn cookie_name_file() -> std::path::PathBuf {
+    crate::session::cookie_file().with_file_name("platform-cookie-name")
+}
+
+fn clean_cookie_name(n: &str) -> Option<String> {
+    let n = n.trim().trim_end_matches('=').to_owned();
+    (!n.is_empty() && n != ".ROBLOSECURITY").then_some(n)
+}
+
+/// The sign-in cookie's name on the selected platform when it isn't
+/// `.ROBLOSECURITY`: `RUSTUDIO_PLATFORM_COOKIE`, else the name remembered
+/// from the last pasted `NAME=VALUE` (see [`remember_cookie_name`]).
+fn cookie_name() -> Option<String> {
+    if let Some(v) = COOKIE_NAME.read().ok().and_then(|g| g.clone()) {
+        return v;
+    }
+    let v = std::env::var("RUSTUDIO_PLATFORM_COOKIE")
+        .ok()
+        .and_then(|n| clean_cookie_name(&n))
+        .or_else(|| {
+            std::fs::read_to_string(cookie_name_file())
+                .ok()
+                .and_then(|n| clean_cookie_name(&n))
+        });
+    if let Ok(mut g) = COOKIE_NAME.write() {
+        *g = Some(v.clone());
+    }
+    v
+}
+
+/// Remembers the name of the session cookie a user pasted as `NAME=VALUE`
+/// (Rokori may not call it `.ROBLOSECURITY`), so requests carry it under
+/// that name. The value itself is stored as usual.
+pub fn remember_cookie_name(name: &str) {
+    let v = clean_cookie_name(name);
+    match &v {
+        Some(n) => {
+            let f = cookie_name_file();
+            if let Some(dir) = f.parent() {
+                let _ = std::fs::create_dir_all(dir);
+            }
+            let _ = std::fs::write(f, n);
+        }
+        None => {
+            let _ = std::fs::remove_file(cookie_name_file());
+        }
+    }
+    if let Ok(mut g) = COOKIE_NAME.write() {
+        *g = Some(v);
+    }
 }
 
 /// The `ureq` middleware: points a request at the selected platform.
