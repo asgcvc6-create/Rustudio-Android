@@ -170,6 +170,21 @@ fn call(
     Err(err("Roblox kept refusing the CSRF token for browser sign-in"))
 }
 
+/// The session cookie among a reply's `Set-Cookie` pairs: `.ROBLOSECURITY`,
+/// or, on another platform (Rokori), the long-valued cookie it sets instead,
+/// whose name is remembered so requests carry it under that name.
+fn session_cookie_from(list: &[(String, String)]) -> Option<String> {
+    if let Some((_, v)) = list.iter().find(|(n, v)| n.eq_ignore_ascii_case(COOKIE) && !v.is_empty()) {
+        return Some(v.clone());
+    }
+    if crate::platform::current() == crate::platform::Platform::Roblox {
+        return None;
+    }
+    let (name, value) = list.iter().filter(|(_, v)| v.len() >= 100).max_by_key(|(_, v)| v.len())?;
+    crate::platform::remember_cookie_name(name);
+    Some(value.clone())
+}
+
 fn read(mut r: ureq::http::Response<ureq::Body>) -> (u16, String) {
     let status = r.status().as_u16();
     let text = r.body_mut().with_config().limit(1 << 20).read_to_string().unwrap_or_default();
@@ -367,16 +382,18 @@ impl QuickLogin {
                 .map(str::trim)
                 .filter(|s| !s.is_empty())
                 .map(str::to_owned);
-            let cookie = r
+            let set_cookies: Vec<(String, String)> = r
                 .headers()
                 .get_all("set-cookie")
                 .iter()
                 .filter_map(|v| v.to_str().ok())
-                .find_map(|c| {
+                .filter_map(|c| {
                     let (name, rest) = c.split_once('=')?;
                     let value = rest.split(';').next()?.trim();
-                    (name.trim().eq_ignore_ascii_case(COOKIE) && !value.is_empty()).then(|| value.to_owned())
-                });
+                    Some((name.trim().to_owned(), value.to_owned()))
+                })
+                .collect();
+            let cookie = session_cookie_from(&set_cookies);
             let challenged = r.headers().contains_key("rblx-challenge-id");
             let (status, text) = read(r);
             if let Some(c) = cookie {

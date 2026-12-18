@@ -279,13 +279,13 @@ impl Editor {
                             ui.vertical_centered(|ui| {
                                 match &code {
                                     Some(c) => {
-                                        ui.label(RichText::new("Enter this code on Roblox").size(12.0).color(pal.text_muted));
+                                        ui.label(RichText::new(if rokori_mode() { "Enter this code in the Rokori app: Quick Login" } else { "Enter this code on Roblox" }).size(12.0).color(pal.text_muted));
                                         ui.add_space(4.0);
                                         ui.label(RichText::new(c).size(26.0).monospace().strong().color(pal.text));
                                         if q.copied {
                                             ui.add_space(4.0);
                                             ui.label(
-                                                RichText::new("Code copied to clipboard — just paste it on Roblox!")
+                                                RichText::new(if rokori_mode() { "Code copied to clipboard — just paste it in Rokori!" } else { "Code copied to clipboard — just paste it on Roblox!" })
                                                     .size(11.5)
                                                     .color(pal.success),
                                             );
@@ -318,7 +318,9 @@ impl Editor {
                         copy_login_code(ui.ctx(), c);
                         q.copied = true;
                         q.opened = true;
-                        crate::browser::open_url(ui.ctx(), rustudio_account::quick_login::CONFIRM_URL);
+                        if !rokori_mode() {
+                            crate::browser::open_url(ui.ctx(), rustudio_account::quick_login::CONFIRM_URL);
+                        }
                     }
                     ui.ctx().request_repaint_after(std::time::Duration::from_millis(300));
                 } else {
@@ -332,7 +334,7 @@ impl Editor {
                     );
                     ui.add_space(4.0);
                     ui.label(
-                        RichText::new("Shows a code to confirm on roblox.com, in the browser you're signed in to")
+                        RichText::new(if rokori_mode() { "Shows a code to confirm in the Rokori app (Quick Login)" } else { "Shows a code to confirm on roblox.com, in the browser you're signed in to" })
                             .size(11.5)
                             .color(pal.text_muted),
                     );
@@ -538,4 +540,9 @@ fn pop_row(ui: &mut egui::Ui, icon: &str, label: &str, enabled: bool) -> egui::R
     rustudio_engine::ti::paint(ui.painter(), ir, icon, if enabled { pal.text_muted } else { pal.divider });
     ui.painter().text(egui::pos2(r.min.x + 52.0, r.center().y), egui::Align2::LEFT_CENTER, label, egui::FontId::proportional(13.0), c);
     resp.on_hover_cursor(if enabled { egui::CursorIcon::PointingHand } else { egui::CursorIcon::Default })
+}
+
+/// Whether the selected online platform is Rokori (not Roblox).
+fn rokori_mode() -> bool {
+    rustudio_account::platform::current() != rustudio_account::platform::Platform::Roblox
 }
