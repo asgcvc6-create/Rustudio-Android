@@ -224,7 +224,30 @@ fn write_private(path: &std::path::Path, text: &str) -> Result<()> {
 impl QuickLogin {
     /// Asks Roblox for a new code.
     pub fn start() -> Result<QuickLogin> {
-        Self::start_at(CREATE)
+        use crate::platform::{self, Platform};
+        let original = platform::current();
+        if original == Platform::Roblox {
+            return Self::start_at(CREATE);
+        }
+        // Rokori: it isn't known which of its hosts serves the sign-in
+        // code, so each host layout is tried; the one that answers stays
+        // selected, since the status check and the token exchange have to
+        // go to the same place.
+        let mut tried: Vec<Platform> = Vec::new();
+        let mut notes: Vec<String> = Vec::new();
+        for p in [original, Platform::Rokori, Platform::RokoriSubdomains] {
+            if tried.contains(&p) {
+                continue;
+            }
+            tried.push(p);
+            platform::set(p);
+            match Self::start_at(CREATE) {
+                Ok(q) => return Ok(q),
+                Err(e) => notes.push(format!("{p:?}: {}", e.0)),
+            }
+        }
+        platform::set(original);
+        Err(err(format!("Rokori gave no sign-in code ({})", notes.join("; "))))
     }
 
     fn start_at(url: &str) -> Result<QuickLogin> {
