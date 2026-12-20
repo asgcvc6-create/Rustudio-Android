@@ -89,6 +89,15 @@ fn split_shortcut(s: &str) -> (&str, &str) {
     (s, "")
 }
 
+/// Leading phrases of messages with a variable tail.
+const PREFIXES: &[(&str, &str)] = &[
+    ("Could not open public tunnel", "تعذّر فتح النفق العام"),
+    ("Place Publishing: ", "نشر المكان: "),
+    ("Rokori gave no sign-in code", "لم يعطِ Rokori كود دخول"),
+    ("Roblox didn't give a sign-in code", "لم يعطِ الخادم كود دخول"),
+    ("Activity (", "النشاط ("),
+];
+
 /// The Arabic text for an English label, or `None` to keep it.
 pub fn translate(text: &str) -> Option<String> {
     let trimmed = text.trim();
@@ -125,6 +134,10 @@ pub fn translate(text: &str) -> Option<String> {
             if let Some(ar) = hit(name) {
                 break 'found (ar.to_owned(), "", shortcut);
             }
+        }
+        // Messages that carry a variable tail (errors, counters): translate the head.
+        if let Some((head, ar)) = PREFIXES.iter().find(|(p, _)| trimmed.starts_with(p)) {
+            break 'found (format!("{ar}{}", &trimmed[head.len()..]), "", "");
         }
         return None;
     };

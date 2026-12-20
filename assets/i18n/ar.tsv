@@ -1077,3 +1077,64 @@ Adaptive…	تكيفي…
 Enter this code in the Rokori app: Quick Login	أدخل هذا الكود في تطبيق Rokori: تسجيل دخول سريع
 Code copied to clipboard — just paste it in Rokori!	نُسخ الكود — فقط الصقه في Rokori!
 Shows a code to confirm in the Rokori app (Quick Login)	يعرض رمزاً لتأكيده في تطبيق Rokori (تسجيل دخول سريع)
+# Bridge (MCP) panel
+ONLINE	متصل
+OFFLINE	غير متصل
+ERROR	خطأ
+CONNECTING	جارٍ الاتصال
+APPROVAL NEEDED	مطلوب موافقة
+Tunnel Connecting…	جارٍ توصيل النفق…
+Relay Live	المرحّل يعمل
+Direct Tunnel Only	نفق مباشر فقط
+Relay Syncing…	المرحّل قيد المزامنة…
+Local Only	محلي فقط
+Turn Off	إيقاف
+Turn On	تشغيل
+Stop Tunnel	إيقاف النفق
+Start Tunnel	تشغيل النفق
+Copy Permanent URL	نسخ الرابط الدائم
+Copy Code	نسخ الرمز
+Copy Direct URL	نسخ الرابط المباشر
+Copy Token	نسخ الرمز المميز
+Copy URL + Token	نسخ الرابط + الرمز
+Copy Claude connector URL	نسخ رابط موصّل Claude
+Copy Connect Code	نسخ رمز الاتصال
+Copy Snippet	نسخ المقتطف
+Copy Command	نسخ الأمر
+Direct Tunnel URL (Active Fallback)	رابط النفق المباشر (احتياطي نشط)
+Direct Tunnel URL (Fallback)	رابط النفق المباشر (احتياطي)
+Claude (Mobile / Web)	Claude (الجوال / الويب)
+Rustudio Custom GPT (Optional)	Rustudio Custom GPT (اختياري)
+USB / ADB Port Forward	إعادة توجيه المنفذ عبر USB / ADB
+Connects Claude Code CLI directly over Streamable HTTP.	يربط Claude Code CLI مباشرة عبر Streamable HTTP.
+For Cursor, Windsurf, or any MCP client supporting Streamable HTTP.	لـ Cursor أو Windsurf أو أي عميل MCP يدعم Streamable HTTP.
+For Claude Desktop, Cursor, or other local MCP hosts.	لـ Claude Desktop أو Cursor أو أي مضيف MCP محلي.
+Creates a new 100-character secret and invalidates existing Claude & ChatGPT links	ينشئ سراً جديداً من 100 حرف ويُبطل روابط Claude وChatGPT الحالية
+This place is a live Team Create session: the change reaches every collaborator.	هذا المكان جلسة Team Create مباشرة: التغيير يصل إلى كل المتعاونين.
+# Start page
+New Experience	تجربة جديدة
+Open from File...	فتح من ملف...
+Recent Files	الملفات الأخيرة
+My Templates	قوالبي
+Show all	عرض الكل
+See All	عرض الكل
+Show less	عرض أقل
+Show more	عرض المزيد
+Add template	إضافة قالب
+From a place file…	من ملف مكان…
+Click again to remove	اضغط مرة أخرى للإزالة
+Place ID / URL:	معرّف المكان / الرابط:
+This account owns no experiences.	هذا الحساب لا يملك أي تجارب.
+No experiences are shared with this account.	لا توجد تجارب مشاركة مع هذا الحساب.
+This group has no experiences.	لا توجد تجارب في هذه المجموعة.
+Sign in to Roblox to list your experiences.	سجّل الدخول لعرض تجاربك.
+# Account menu
+Signing in	جارٍ تسجيل الدخول
+Signing in…	جارٍ تسجيل الدخول…
+Sign out	تسجيل الخروج
+Check the session again	تحقق من الجلسة مرة أخرى
+R15 avatar	أفاتار R15
+R6 avatar	أفاتار R6
+# Toolbar
+Scale	تحجيم
+Rotate	تدوير
