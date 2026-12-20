@@ -2481,8 +2481,10 @@ pub(crate) fn upload_place(
     // explicit contradiction is an error there.
     let confirmed = operation.pointer("/response/isPublished").and_then(Value::as_bool);
     let lenient = crate::platform::current() != crate::platform::Platform::Roblox;
+    // Rokori's reply may also report isPublished=false for an upload it did
+    // accept as a new revision, so there the revision id is what counts.
     let ok = match confirmed {
-        Some(v) => v == published,
+        Some(v) => v == published || lenient,
         None => lenient,
     };
     if !ok {
