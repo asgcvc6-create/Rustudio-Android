@@ -117,12 +117,18 @@ public class LoginHelperActivity extends Activity {
                 bestValue = value;
                 break;
             }
-            if (value.length() > bestValue.length()) {
+            // Rokori may keep its session in a short cookie (RBXSID); skip the
+            // analytics ones and take the longest of what is left.
+            boolean tracker = name.startsWith("RBXEventTracker") || name.startsWith("_ga")
+                    || name.startsWith("__cf") || name.startsWith("cf_");
+            boolean current = bestName != null && bestName.equals(".ROBLOSECURITY");
+            if (!tracker && !current && (bestName == null || name.equals("RBXSID")
+                    || (!bestName.equals("RBXSID") && value.length() > bestValue.length()))) {
                 bestName = name;
                 bestValue = value;
             }
         }
-        if (bestName == null || bestValue.length() < 100) {
+        if (bestName == null || bestValue.length() < 20) {
             new AlertDialog.Builder(this)
                     .setTitle("لم أجد جلسة")
                     .setMessage("تأكد أنك سجّلت الدخول وظهر حسابك، ثم اضغط مرة أخرى.\n\n"
