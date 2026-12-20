@@ -2476,7 +2476,16 @@ pub(crate) fn upload_place(
         .and_then(|v| v.as_u64().or_else(|| v.as_str()?.parse().ok()))
         .filter(|v| *v > 0)
         .ok_or_else(|| Error::new("Place Publishing: completed operation has no valid revisionId"))?;
-    if operation.pointer("/response/isPublished").and_then(Value::as_bool).unwrap_or(false) != published {
+    // Roblox always says whether the revision went live. Another platform
+    // (Rokori) may leave the field out of a successful upload: only an
+    // explicit contradiction is an error there.
+    let confirmed = operation.pointer("/response/isPublished").and_then(Value::as_bool);
+    let lenient = crate::platform::current() != crate::platform::Platform::Roblox;
+    let ok = match confirmed {
+        Some(v) => v == published,
+        None => lenient,
+    };
+    if !ok {
         return Err(Error::new(format!(
             "Place Publishing: revision {version} did not confirm isPublished={published}"
         )));
