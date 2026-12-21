@@ -274,6 +274,17 @@ fn run_tunnel(
                     g.connecting = false;
                     g.error = Some(e);
                 }
+                // Third-party tunnel is down: serve Claude through our own relay's
+                // queue (the phone polls the relay, so no public address is needed).
+                let worked = run_queue_mode(local_port, &stop, &state, &relay);
+                if stop.load(Ordering::Relaxed) {
+                    break;
+                }
+                if worked {
+                    reg_backoff_idx = 0;
+                    thread::sleep(Duration::from_millis(500));
+                    continue;
+                }
                 let wait = Duration::from_secs(RELAY_BACKOFF_SECS[reg_backoff_idx.min(RELAY_BACKOFF_SECS.len() - 1)]);
                 reg_backoff_idx = (reg_backoff_idx + 1).min(RELAY_BACKOFF_SECS.len() - 1);
                 let deadline = Instant::now() + wait;
@@ -359,6 +370,194 @@ fn run_tunnel(
 
     if let Some(h) = relay_handle {
         let _ = h.join();
+    }
+}
+
+const QUEUE_POLL_TIMEOUT: Duration = Duration::from_secs(40);
+const QUEUE_FORWARD_TIMEOUT: Duration = Duration::from_secs(55);
+const QUEUE_MAX_POLL_FAILURES: usize = 5;
+
+/// Queue tunnel: asks our relay for MCP calls Claude has queued, forwards each to the
+/// local bridge, and posts the answer back. Returns true if it served at least one poll.
+fn run_queue_mode(
+    local_port: u16,
+    stop: &Arc<AtomicBool>,
+    state: &Arc<Mutex<TunnelState>>,
+    relay: &Arc<Mutex<RelayConfig>>,
+) -> bool {
+    let poll_agent: ureq::Agent = ureq::Agent::config_builder()
+        .timeout_global(Some(QUEUE_POLL_TIMEOUT))
+        .http_status_as_error(false)
+        .build()
+        .into();
+    let mut failures = 0usize;
+    let mut worked = false;
+    while !stop.load(Ordering::Relaxed) {
+        let cfg = match relay.lock() {
+            Ok(g) => g.clone(),
+            Err(_) => return worked,
+        };
+        if cfg.connect_code.is_empty() {
+            return worked;
+        }
+        let base = normalize_relay_url(&cfg.relay_url);
+        let base = base.trim_end_matches('/').to_string();
+        let url = format!("{base}/api/poll?key={}", cfg.connect_code);
+        let result: Result<Vec<serde_json::Value>, String> = match poll_agent.get(&url).call() {
+            Ok(mut resp) => {
+                let status = resp.status().as_u16();
+                let text = resp.body_mut().read_to_string().unwrap_or_default();
+                if (200..300).contains(&status) {
+                    serde_json::from_str::<serde_json::Value>(&text)
+                        .ok()
+                        .and_then(|v| v.get("requests").and_then(|r| r.as_array().cloned()))
+                        .ok_or_else(|| "Relay poll returned an unexpected answer".to_string())
+                } else {
+                    let detail = serde_json::from_str::<serde_json::Value>(&text)
+                        .ok()
+                        .and_then(|v| v.get("error").and_then(|e| e.as_str()).map(str::to_string))
+                        .unwrap_or_default();
+                    let short: String = detail.chars().take(160).collect();
+                    Err(format!("Relay poll HTTP {status}: {short}"))
+                }
+            }
+            Err(e) => Err(format!("Relay unreachable ({base}): {e}")),
+        };
+        match result {
+            Ok(requests) => {
+                failures = 0;
+                worked = true;
+                if let Ok(mut g) = state.lock() {
+                    g.connecting = false;
+                    g.error = None;
+                    g.relay_registered = true;
+                    g.relay_error = None;
+                    g.permanent_url = Some(cfg.permanent_url());
+                }
+                for req in requests {
+                    let base = base.clone();
+                    let cfg = cfg.clone();
+                    thread::Builder::new()
+                        .name("mcp-queue-call".into())
+                        .spawn(move || handle_queued_call(local_port, &base, &cfg, &req))
+                        .ok();
+                }
+            }
+            Err(e) => {
+                failures += 1;
+                let hard = e.contains("HTTP 501") || e.contains("HTTP 400");
+                if let Ok(mut g) = state.lock() {
+                    g.relay_registered = false;
+                    g.relay_error = Some(e);
+                }
+                if hard || failures >= QUEUE_MAX_POLL_FAILURES {
+                    return worked;
+                }
+                thread::sleep(Duration::from_secs(2));
+            }
+        }
+    }
+    worked
+}
+
+fn handle_queued_call(local_port: u16, base: &str, cfg: &RelayConfig, req: &serde_json::Value) {
+    let id = req.get("id").and_then(|v| v.as_str()).unwrap_or_default().to_string();
+    if id.is_empty() {
+        return;
+    }
+    let method = req
+        .get("method")
+        .and_then(|v| v.as_str())
+        .unwrap_or("POST")
+        .to_ascii_uppercase();
+    let body = req
+        .get("body")
+        .and_then(|v| v.as_str())
+        .unwrap_or_default()
+        .to_string();
+
+    let (status, headers, out_body) = if method != "POST" && method != "DELETE" {
+        (405u16, serde_json::Map::new(), String::new())
+    } else {
+        forward_to_local(local_port, cfg, &method, req.get("headers"), body)
+    };
+    let payload = serde_json::json!({
+        "key": cfg.connect_code,
+        "id": id,
+        "status": status,
+        "headers": headers,
+        "body": out_body,
+    });
+    let Ok(text) = serde_json::to_string(&payload) else {
+        return;
+    };
+    let agent: ureq::Agent = ureq::Agent::config_builder()
+        .timeout_global(Some(RELAY_TIMEOUT))
+        .http_status_as_error(false)
+        .build()
+        .into();
+    let endpoint = format!("{base}/api/respond");
+    for attempt in 0..3 {
+        let sent = agent
+            .post(&endpoint)
+            .header("Content-Type", "application/json")
+            .send(text.clone());
+        if let Ok(r) = sent {
+            if (200..300).contains(&r.status().as_u16()) {
+                return;
+            }
+        }
+        thread::sleep(Duration::from_millis(400 * (attempt + 1)));
+    }
+}
+
+fn forward_to_local(
+    local_port: u16,
+    cfg: &RelayConfig,
+    method: &str,
+    headers: Option<&serde_json::Value>,
+    body: String,
+) -> (u16, serde_json::Map<String, serde_json::Value>, String) {
+    let agent: ureq::Agent = ureq::Agent::config_builder()
+        .timeout_global(Some(QUEUE_FORWARD_TIMEOUT))
+        .http_status_as_error(false)
+        .build()
+        .into();
+    let url = format!("http://127.0.0.1:{local_port}/mcp");
+    let mut builder = ureq::http::Request::builder().method(method).uri(&url);
+    if let Some(map) = headers.and_then(|h| h.as_object()) {
+        for name in [
+            "content-type",
+            "accept",
+            "mcp-session-id",
+            "mcp-protocol-version",
+            "last-event-id",
+        ] {
+            if let Some(v) = map.get(name).and_then(|v| v.as_str()) {
+                builder = builder.header(name, v);
+            }
+        }
+    }
+    if !cfg.bearer_token.is_empty() {
+        builder = builder.header("Authorization", format!("Bearer {}", cfg.bearer_token));
+    }
+    let mut out_headers = serde_json::Map::new();
+    let request = match builder.body(body) {
+        Ok(r) => r,
+        Err(e) => return (502, out_headers, format!("bad request: {e}")),
+    };
+    match agent.run(request) {
+        Ok(mut resp) => {
+            let status = resp.status().as_u16();
+            for name in ["content-type", "mcp-session-id", "mcp-protocol-version"] {
+                if let Some(v) = resp.headers().get(name).and_then(|v| v.to_str().ok()) {
+                    out_headers.insert(name.to_string(), serde_json::Value::String(v.to_string()));
+                }
+            }
+            let text = resp.body_mut().read_to_string().unwrap_or_default();
+            (status, out_headers, text)
+        }
+        Err(e) => (502, out_headers, format!("local bridge unreachable: {e}")),
     }
 }
 

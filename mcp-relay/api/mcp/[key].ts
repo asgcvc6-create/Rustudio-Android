@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { phoneIsPolling, relayThroughQueue } from "../../lib/queue";
 import {
   type TunnelRecord,
   getTunnel,
@@ -150,6 +151,12 @@ export default async function handler(
 
   const rawBody = await readRawBody(req);
   const rpcId = extractJsonRpcId(rawBody);
+
+  // Phone is polling this relay (no public tunnel needed): queue the call for it.
+  if (await phoneIsPolling(keyCheck.key)) {
+    await relayThroughQueue(req, res, keyCheck.key, rawBody, rpcId);
+    return;
+  }
 
   let record: TunnelRecord | null;
   try {
