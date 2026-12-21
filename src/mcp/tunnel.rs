@@ -448,6 +448,8 @@ fn run_queue_mode(
                 let hard = e.contains("HTTP 501") || e.contains("HTTP 400");
                 if let Ok(mut g) = state.lock() {
                     g.relay_registered = false;
+                    // Shown in the panel instead of the stale loca.lt error.
+                    g.error = Some(format!("Queue tunnel failed: {e}"));
                     g.relay_error = Some(e);
                 }
                 if hard || failures >= QUEUE_MAX_POLL_FAILURES {
